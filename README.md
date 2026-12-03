@@ -5,8 +5,7 @@ plus a test kit to check whether each new version is actually better.
 
 | File | What it is | Loaded |
 | --- | --- | --- |
-| `CLAUDE.md` | The hard rules: fonts, banned looks, the 4px grid, the final checklist | Every Claude Code session in the project |
-| `skills/anti-slop-design/SKILL.md` | The design guide: direction, layouts, hero options, the 22 backgrounds, component libraries, motion values | Only when Claude is designing or fixing UI |
+| `CLAUDE.md` | Everything in one file: the workflow, typography, banned looks, spacing, color, layout, backgrounds, libraries, motion and the final checklist | Every Claude Code session in the project |
 | `CHANGELOG.md` | What changed in each version and why | |
 | `REELS.md` | Every reel the rules are built from, and what was taken from it | |
 | `eval/` | The before/after test kit | |
@@ -26,12 +25,7 @@ The test kit accepts `v4`, `versions/v4` or any git ref.
 ## Use it in a project
 
 1. Copy `CLAUDE.md` into the project root.
-2. Install the skill once for all projects:
-   ```bash
-   mkdir -p ~/.claude/skills && cp -r skills/anti-slop-design ~/.claude/skills/
-   ```
-   To use it for one project only, copy it to `<project>/.claude/skills/` instead.
-3. Put the font files in the project and self-host them. `eval/fonts/` has Funnel
+2. Put the font files in the project and self-host them. `eval/fonts/` has Funnel
    Display and Host Grotesk.
 
 ---
@@ -39,9 +33,8 @@ The test kit accepts `v4`, `versions/v4` or any git ref.
 ## Add a new reel
 
 1. Send the reel to Claude and ask it to update the rules.
-2. Claude decides, point by point, whether each item is a hard rule (`CLAUDE.md`) or
-   guidance (the skill). It flags any conflict with existing rules instead of quietly
-   overwriting them.
+2. Claude adds each point to the right section of `CLAUDE.md`. It flags any conflict
+   with existing rules instead of quietly overwriting them.
 3. Claude updates `CHANGELOG.md` and `REELS.md` and pushes the next version as a new
    branch (for example `versions/v5`).
 4. Run the test below. Merge it into `main` only if the outside judge says to keep it.
@@ -123,3 +116,11 @@ This unblinds the answers and writes two files:
 Built from unslop by Damir Sokolovsky (CC BY 4.0), Anthropic's frontend-design skill
 (Apache 2.0) and the Instagram reels listed in `REELS.md`. Full credits are at the end
 of the skill.
+
+---
+
+## Why one file and not a skill
+
+v4 split the rules into a short CLAUDE.md plus a skill. It lost to the single-file v3
+by 2–14 in a blind test, because builders followed the guidance less often when it
+was in the skill. See `eval/RESULTS.md`.

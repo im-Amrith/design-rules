@@ -2,6 +2,20 @@
 
 Newest first. Each version is a branch, `versions/vN`.
 
+## Rollback: main is v3 again (2026-12-04)
+- **Why:** the outside AI judged v4 a large regression. v3 won 14 of 16 comparisons
+  overall, with 100% swap consistency, and the verdict was to roll back with high
+  confidence.
+- **Cause:** with the guidance in a separate skill, builders applied the direction
+  workflow and the variety check less often.
+- **What changed:** `CLAUDE.md` is back to the single v3 file and the skill is removed
+  from `main`. `versions/v4` stays for reference.
+- **Details:** `eval/RESULTS.md` and `eval/results/2026-12-04_v3_vs_v4/`.
+- **Open candidates for the next version (untested):**
+  - Allow monospace for code blocks and terminal commands only. In the test, a CLI
+    page set its terminal commands in Host Grotesk because of the "no monospace" rule.
+  - Require written direction and the variety check as output before any HTML.
+
 ## v4: split into hard rules + a skill
 - **Why:** the single file had grown to 490 lines and loaded in every session, even
   for backend work. Long instruction files get followed less closely.
@@ -13,7 +27,7 @@ Newest first. Each version is a branch, `versions/vN`.
     options, details, visuals, backgrounds, libraries, motion values and credits.
 - **Check:** every rule, value, background and library from v3 is in one of the two
   files.
-- **Status:** not yet tested against v3 with the outside judge.
+- **Status:** tested against v3 on 2026-12-04 and **rejected** (lost 2–14). See the rollback entry above.
 
 ## v3: backgrounds and component libraries
 - Added the 22 background textures from the "22 Backgrounds to Make Designs Less Flat"
