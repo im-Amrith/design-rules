@@ -1,0 +1,4 @@
+# test runs hold hundreds of screenshots; keep them local
+eval/runs/
+__pycache__/
+.DS_Store

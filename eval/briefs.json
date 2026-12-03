@@ -1,0 +1,42 @@
+[
+  {
+    "id": "bike-shop",
+    "kind": "landing page",
+    "brief": "Build a one-page landing page for \"Spokesmith\", a bicycle repair and servicing shop in Pune, India. It does tune-ups, puncture repair, full overhauls and doorstep pickup."
+  },
+  {
+    "id": "invoicing-dashboard",
+    "kind": "app dashboard",
+    "brief": "Build the main dashboard screen for \"Ledgerly\", an invoicing and cash-flow app used by small design studios. Show money owed, overdue invoices, cash coming in over the next weeks, recent invoices and clients. Use plausible mock data."
+  },
+  {
+    "id": "designer-portfolio",
+    "kind": "portfolio",
+    "brief": "Build a personal portfolio homepage for Meera Iyer, a freelance product designer in Bengaluru who designs mobile apps for healthcare and fintech startups. Include an intro, 3-4 selected projects with short case-study blurbs, a little about her process, and contact. Use plausible content."
+  },
+  {
+    "id": "tea-product",
+    "kind": "e-commerce product page",
+    "brief": "Build the product page for \"First Flush Darjeeling, 100 g\" sold by \"Kettle & Hill\", a small online tea shop that sources directly from estates in Darjeeling and Assam. Include gallery, price, variants (50 g / 100 g / 250 g), brewing guide, tasting notes, estate story and add to cart."
+  },
+  {
+    "id": "cli-tool",
+    "kind": "developer tool landing page",
+    "brief": "Build the landing page for \"pgsnap\", an open-source command-line tool that takes instant, consistent snapshots of a Postgres database for local development and restores them in seconds. Show installation, a short usage example, how it works, and links to docs and GitHub."
+  },
+  {
+    "id": "restaurant",
+    "kind": "restaurant website",
+    "brief": "Build the homepage for \"Thattukada\", a small Kerala street-food restaurant in Kochi known for parotta, beef fry and late-night service. Include the menu highlights, opening hours, location, and a way to reserve a table or order for pickup."
+  },
+  {
+    "id": "habit-app",
+    "kind": "mobile app marketing page",
+    "brief": "Build the marketing page for \"Tally\", an iPhone and Android app that helps people build one habit at a time with a daily check-in and a weekly reflection. Show what the app looks like, how it works, pricing (free + Pro at Rs 199/month), and download buttons."
+  },
+  {
+    "id": "music-festival",
+    "kind": "event page",
+    "brief": "Build the page for \"Monsoon Sessions 2027\", a two-day independent music festival in Shillong in July. Include lineup, schedule by day and stage, tickets (day pass and weekend pass), getting there, and FAQs."
+  }
+]
