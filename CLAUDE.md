@@ -91,7 +91,7 @@ Bricolage Grotesque, Newsreader or `system-ui`.
 - No uppercase label (eyebrow) above headings. No tiny tracked ALL CAPS labels
   anywhere. Use sentence case.
 - No 01 / 02 / 03 numbering, unless the content really is a sequence of steps.
-- No middle dots between metadata (`A · B · C`), no `WORD — fragment` labels, no arrow
+- No middle dots between metadata (`A, B, C`), no `WORD — fragment` labels, no arrow
   (→) after links or buttons.
 - A few sizes from one scale. Hierarchy comes from size and color, not heavy weights.
   No 700 to 900 headings.
@@ -135,13 +135,15 @@ decided. Use one only if the brief asks for it.
   fit, but not as the automatic choice.
 - **Filled + outlined button pair** under every headline. Often one button is enough.
   When a second action is needed, a text link usually works better.
-- Swapping one trend for another doesn't fix anything: glass, grain, noise, neon and
-  bento grids are the same mistake.
+- Swapping one trend for another doesn't fix anything. Glass, grain, noise, neon and
+  bento grids slapped on by default are the same mistake. Texture is welcome when it
+  comes from the product's world and follows Section 11 (Backgrounds and texture).
 
 ### Surface and color tells
 - Gradient text in headings, numbers or the logo.
 - Colored glows, glowing pills, colored shadows.
-- Blurred color blobs or radial washes behind content.
+- Blurred color blobs or radial washes behind content. A blurred *real photo* or a
+  thermal gradient chosen on purpose is different; see Section 11.
 - Glossy 3D blobs, orbs, nebulas, floating cubes, glowing grids, robots, holographic
   brains, circuit lines.
 - Neon borders.
@@ -206,7 +208,9 @@ If yes, push the direction harder in the copy, the visual and the signature deta
 - Depth on dark themes comes from surface steps and hairlines, not shadows. On light
   themes shadows are neutral, soft and small, like `0 1px 2px rgba(0,0,0,.05)`.
 - **One light source.** Every shadow and highlight comes from the same direction.
-- The only gradient allowed is a small tone shift inside one neutral. Never hue to hue.
+- In the interface (buttons, cards, text, nav), the only gradient allowed is a small
+  tone shift inside one color. Never hue to hue. A background texture can bend this
+  rule once per page under Section 11.
 - **One bright moment.** Spend your boldness in one place and keep everything around it
   quiet.
 
@@ -330,7 +334,88 @@ Words are there to make things easier to understand and use, not to decorate.
 
 ---
 
-## 11. Motion
+## 11. Backgrounds and texture
+
+Flat, empty backgrounds are one reason AI pages feel lifeless. A texture or a pictorial
+background can fix that, if it belongs to the product.
+
+### The 22 options, grouped by family
+
+| Family | Backgrounds | Good fit for |
+| --- | --- | --- |
+| **Material** | Felt texture, Paper texture, Grass texture, Speckled graphite, Fluted glass | Crafts, stationery, games, outdoor, sport, architecture, physical goods |
+| **Print** | Halftone, Stippled gradients, Dithered images, Pixel mosaics, Square-dot grids, ASCII and pixels | Publishing, music, retro, developer tools, games, anything printed |
+| **Lines** | Blueprint grids, Contour lines, Water ripples | Engineering, maps, hiking, travel, data, water and weather |
+| **Light and color** | Thermal gradients, Grainy gradients, Iridescent shapes, Lens distortion, Blurred photos | Heat, energy, health sensors, photography, cosmetics, events, night |
+| **Scenes and art** | Single-hue landscapes, Cloud sky, Impressionist paintings | Travel, wellness, weather, culture, calm consumer products |
+
+
+### Rules for using them
+- **One family per site, chosen from the world** you wrote in the direction. A hiking
+  app gets contour lines; a print shop gets halftone; a sleep app might get a cloud
+  sky. If none fits, use no texture.
+- **Use it where the moment is:** the hero, or the one rich section below the fold.
+  Never under every section.
+- **Keep it quiet by default.** Build it inside one color family, at low contrast, so
+  it reads as material, not decoration. Turn it up only for the single bright moment.
+- **Text stays readable.** Body text keeps 4.5:1 contrast over the busiest part of the
+  texture. Add a solid plate or a calm area behind text if needed.
+- **The color rules still apply:** no purple, no neon. Thermal gradients and
+  iridescent shapes are hue-to-hue by nature, so use them only when the product is
+  actually about heat, light, energy or a holographic material. Then use them once,
+  in the moment.
+- **Build it light:** CSS gradients, SVG patterns, SVG `feTurbulence` noise or a
+  small canvas, or one optimized, self-hosted image (WebP/AVIF, ideally under 200 KB).
+  No video backgrounds unless the brief asks.
+- **Animated backgrounds** (ripples, shifting gradients, pixel effects) follow
+  Section 13 (Motion): slow, one at a time, stopped under `prefers-reduced-motion`, and
+  paused when off-screen.
+- **Paintings and photos:** only public-domain works, the client's own images or
+  generated ones. Credit public-domain art.
+
+---
+
+## 12. Component and effect libraries
+
+These are good sources for the one moment: a gallery, a reveal, a chart, a hero effect.
+They are not the design. Everything you take must be restyled to this file.
+
+| Library | Use it for | Notes |
+| --- | --- | --- |
+| **React Bits**, reactbits.dev | 3D photo galleries, tilting cards, pixel and text effects, animated backgrounds; also Texture Lab (noise, dithering, ASCII) and Background Studio | React. Licensed MIT + Commons Clause: fine in projects, don't resell the components. Install only from reactbits.dev, since there are many unofficial npm copies. |
+| **Watermelon UI**, ui.watermelon.sh | Polished landing-page blocks, dashboards and templates | React + Tailwind + shadcn/ui. MIT. |
+| **Kokonut UI**, kokonutui.com | Cards and buttons to copy and paste | React + Tailwind + shadcn/ui + Motion. MIT. `npx shadcn@latest add @kokonutui/<name>` |
+| **Apache ECharts**, echarts.apache.org | Almost any chart, including 3D globes and large datasets | Framework-free. Apache 2.0. |
+| **Anime.js**, animejs.com | Animating anything: SVG, DOM, timelines, staggers | Framework-free. MIT. |
+
+### Rules for library code
+- **Restyle everything to the project:** swap in the two project fonts, the palette,
+  the radius scale, the 4px spacing and the one easing curve. Library demos ship with
+  Inter, purple gradients, glows, pill badges and emoji; strip all of it.
+- **One showpiece per page.** One gallery, one tilt or one pixel effect, not a sampler
+  of every component.
+- **Check every component against Section 3** before keeping it. If it brings back a
+  tell, change it or don't use it.
+- **Stack fit:** React Bits, Watermelon and Kokonut need React (and usually Tailwind +
+  shadcn). For a plain HTML page, rebuild the idea yourself instead of adding React. ECharts and
+  Anime.js work anywhere.
+- **Install from official sources only** (the library's own site, its shadcn registry
+  or its GitHub). Pin versions. Read pasted code before you keep it.
+- **ECharts:** register a custom theme from the palette. Use neutral steps for most
+  series and the accent for the one that matters. Use sentence-case labels, the project
+  fonts and `tabular-nums` figures. Turn off the default rainbow colors, toolbox,
+  shadows and animated entry bounce. Prefer the SVG renderer for small charts.
+- **Anime.js:** use the project easing (`cubicBezier(0.22, 1, 0.36, 1)`) and the
+  durations in Section 13. Build one orchestrated timeline, not scattered tweens.
+- **Pointer effects** (tilt cards, magnetic buttons, pixel reveals): at most one per
+  page, desktop pointer only, tilt at most about 6°, nothing on touch, and off under
+  reduced motion.
+- **Bundle cost:** don't pull in three.js or a 3D library for a small effect. If an
+  effect adds more than about 100 KB, it has to be the page's main moment.
+
+---
+
+## 13. Motion
 
 - **Make it move, with purpose.** Use one orchestrated moment, like a single page-load
   sequence or one reveal, instead of scattered effects.
@@ -349,7 +434,7 @@ Words are there to make things easier to understand and use, not to decorate.
 
 ---
 
-## 12. Quality floor (always, without announcing it)
+## 14. Quality floor (always, without announcing it)
 
 - Responsive down to mobile.
 - Visible keyboard focus, enough contrast, reduced motion respected.
@@ -360,7 +445,7 @@ Words are there to make things easier to understand and use, not to decorate.
 
 ---
 
-## 13. Final checklist
+## 15. Final checklist
 
 - [ ] Direction written, and every choice follows it
 - [ ] Only the two project fonts, self-hosted; none from the banned list
@@ -381,6 +466,8 @@ Words are there to make things easier to understand and use, not to decorate.
 - [ ] Depth in three layers, one light source, objects sit on something
 - [ ] Radii scale with size and nest correctly; not everything is a pill
 - [ ] No bouncing or looping motion; one easing curve; reduced motion respected
+- [ ] At most one background texture family, taken from the product's world, used where the moment is, with text kept readable
+- [ ] Library components restyled to the project (fonts, colors, radius, spacing, easing); one showpiece per page; installed from official sources
 - [ ] Template test passed: the screen couldn't belong to another product
 
 ---
@@ -394,6 +481,10 @@ Words are there to make things easier to understand and use, not to decorate.
 - @murphmaxxing reels: "9 (niche) UI tricks to fix your Claude Slop website"
   (https://www.instagram.com/reels/DgTBC_AhYcE/) and "20 niche UI tricks to fix an
   AI slop website" (https://www.instagram.com/reel/Df-a8cRBQ_x/).
+- @bendoescareer reel: "5 Websites Every Vibe Coder Should Know"
+  (https://www.instagram.com/reels/DgKmsp3xCkv/).
+- @charles.unemployed reel: "22 Backgrounds to Make Designs Less Flat"
+  (https://www.instagram.com/reels/DffEWqKhKWo/).
 - Where these sources disagree, this file follows the Typography section. For example,
   unslop suggests mono for figures and fonts like Inter or Instrument Serif; those are
   overridden here.
