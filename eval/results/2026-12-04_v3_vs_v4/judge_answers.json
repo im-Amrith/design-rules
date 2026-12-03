@@ -1,0 +1,174 @@
+{
+  "comparisons": [
+    {
+      "id": "C01",
+      "reasons": "Right captures the Kochi street-food vibe far better with its deep green palette, warm wooden counter illustration featuring parotta, beef fry, and a glass of chaaya, plus specific local details like Kaloor bus stand and coconut slivers. Left's overhead plate illustration feels a bit more sterile and generic, though both organize the menu, hours, and booking flows cleanly.",
+      "not_ai_made": "right",
+      "fits_product": "right",
+      "hierarchy": "right",
+      "craft": "right",
+      "overall": "right",
+      "confidence": 5
+    },
+    {
+      "id": "C02",
+      "reasons": "Left uses a cohesive teal-and-coral palette, an actionable summary sentence naming Quayside Film Festival, and a helpful cash-flow gap callout below the chart. Right's bright royal blue bars and checkered pattern feel slightly harsher visually, even though its overdue aging bar inside the first KPI card is clever.",
+      "not_ai_made": "left",
+      "fits_product": "left",
+      "hierarchy": "left",
+      "craft": "left",
+      "overall": "left",
+      "confidence": 4
+    },
+    {
+      "id": "C03",
+      "reasons": "Right feels much more authentic to a specialty tea merchant with its subtle botanical line-art background, specific Kurseong estate origin details, Lot DJ1-26 badge, and cup-yield estimates under each weight selector. Left's yellow background and generic tin illustration feel flatter and less editorial.",
+      "not_ai_made": "right",
+      "fits_product": "right",
+      "hierarchy": "right",
+      "craft": "right",
+      "overall": "right",
+      "confidence": 5
+    },
+    {
+      "id": "C04",
+      "reasons": "Right immediately communicates the app's core mechanic with its warm yellow paper-lined aesthetic, bold asymmetric typography, and realistic in-app tally-mark screens right in the hero. Left relies on a standard centered-phone white layout that feels much closer to a generic SaaS landing page.",
+      "not_ai_made": "right",
+      "fits_product": "right",
+      "hierarchy": "right",
+      "craft": "right",
+      "overall": "right",
+      "confidence": 5
+    },
+    {
+      "id": "C05",
+      "reasons": "Left evokes the atmosphere of an outdoor rain-soaked festival in Shillong with its misty hills, falling rain streaks, and glowing tin-roof stage illustration. Right is crisp and information-dense with a tilted ticket stub card and headliner ticker, making key logistics faster to scan even if its mood is quieter.",
+      "not_ai_made": "left",
+      "fits_product": "left",
+      "hierarchy": "right",
+      "craft": "left",
+      "overall": "left",
+      "confidence": 4
+    },
+    {
+      "id": "C06",
+      "reasons": "Left stands out with its deep forest-green backdrop, spoke-wheel graphic featuring a realistic hanging workshop job tag ('Job 2418'), and more natural, colloquial copy. Right's navy hero and stripped-down wheel illustration feel noticeably more templated and less tactile.",
+      "not_ai_made": "left",
+      "fits_product": "left",
+      "hierarchy": "left",
+      "craft": "left",
+      "overall": "left",
+      "confidence": 5
+    },
+    {
+      "id": "C07",
+      "reasons": "Right is the clear winner with its rich green workshop aesthetic, physical hang-tag detail on the bicycle spokes, and sharper copywriting. Left's dark blue layout looks like a standard service template with less personality.",
+      "not_ai_made": "right",
+      "fits_product": "right",
+      "hierarchy": "right",
+      "craft": "right",
+      "overall": "right",
+      "confidence": 5
+    },
+    {
+      "id": "C08",
+      "reasons": "Right delivers a calmer, better-integrated financial workspace with muted teal charts, clear cash-shortfall guidance below the graph, and a sharper overdue breakdown. Left's saturated blue bars and crosshatched forecast blocks feel a bit noisier on the eye.",
+      "not_ai_made": "right",
+      "fits_product": "right",
+      "hierarchy": "right",
+      "craft": "right",
+      "overall": "right",
+      "confidence": 4
+    },
+    {
+      "id": "C09",
+      "reasons": "Left's textured yellow notepad background, crisp tally-mark branding, and rich three-phone showcase make the product feel tangible and thoughtfully art-directed. Right's plain white hero and orange button look far more conventional and template-driven.",
+      "not_ai_made": "left",
+      "fits_product": "left",
+      "hierarchy": "left",
+      "craft": "left",
+      "overall": "left",
+      "confidence": 5
+    },
+    {
+      "id": "C10",
+      "reasons": "Left feels genuinely rooted in Kochi with its rich green wall, wooden counter illustration of parotta, beef fry, and chaaya, and concrete details like Kaloor bus stand. Right's navy background and top-down plate vector feel more generic and less atmospheric.",
+      "not_ai_made": "left",
+      "fits_product": "left",
+      "hierarchy": "left",
+      "craft": "left",
+      "overall": "left",
+      "confidence": 5
+    },
+    {
+      "id": "C11",
+      "reasons": "Right's high-contrast white hero paired with a crisp interactive-looking terminal window and one-click copy button for `brew install pgsnap` feels like a real, modern CLI tool site. Left's heavy dark-blue hero and cluttered terminal block are harder to scan.",
+      "not_ai_made": "right",
+      "fits_product": "right",
+      "hierarchy": "right",
+      "craft": "right",
+      "overall": "right",
+      "confidence": 4
+    },
+    {
+      "id": "C12",
+      "reasons": "Right has stronger editorial rhythm, punchier copy ('see a doctor and move their money'), clear terracotta CTAs, and realistic Indian healthcare/fintech UI mockups (Nadi Diabetes Care, Kosh savings, Saathi). Left's two-column sub-copy and cramped availability note create slightly weaker visual hierarchy.",
+      "not_ai_made": "right",
+      "fits_product": "right",
+      "hierarchy": "right",
+      "craft": "right",
+      "overall": "right",
+      "confidence": 4
+    },
+    {
+      "id": "C13",
+      "reasons": "Left feels cleaner and more authentic to a developer CLI tool, pairing strong black typography on white with a well-structured terminal snapshot preview and copyable install command. Right's dark navy hero and denser terminal output feel slightly heavier and more generic.",
+      "not_ai_made": "left",
+      "fits_product": "left",
+      "hierarchy": "left",
+      "craft": "left",
+      "overall": "left",
+      "confidence": 4
+    },
+    {
+      "id": "C14",
+      "reasons": "Right captures the mood of a rainy Shillong music festival much better through its atmospheric blue hills, rain lines, and lit tin-roof stage illustration. Left's dark green layout and tilted yellow ticket badge are crisp and scannable, though visually drier.",
+      "not_ai_made": "right",
+      "fits_product": "right",
+      "hierarchy": "left",
+      "craft": "right",
+      "overall": "right",
+      "confidence": 4
+    },
+    {
+      "id": "C15",
+      "reasons": "Left presents a sharper value proposition, better-balanced hero proportions, and more cohesive mobile UI screens anchored on a deep green band. Right's split hero text and smaller primary CTA feel less decisive.",
+      "not_ai_made": "left",
+      "fits_product": "left",
+      "hierarchy": "left",
+      "craft": "left",
+      "overall": "left",
+      "confidence": 4
+    },
+    {
+      "id": "C16",
+      "reasons": "Left feels like a true single-origin tea shop with its subtle topographical background texture, harvest lot tag, Kurseong estate provenance, and cup counts per pouch size. Right's yellow block illustration and sparser product metadata feel less refined.",
+      "not_ai_made": "left",
+      "fits_product": "left",
+      "hierarchy": "left",
+      "craft": "left",
+      "overall": "left",
+      "confidence": 5
+    }
+  ],
+  "sets": {
+    "X": {
+      "sameness": 3,
+      "reasons": "While the eight designs adapt their illustrations and layouts to each brief, four dark-navy/slate heroes (Spokesmith, pgsnap, Thattukada, Monsoon Sessions) repeat an almost identical dark-background + white-headline + gold-pill-CTA formula."
+    },
+    "Y": {
+      "sameness": 3,
+      "reasons": "Each screen feels tailored to its subject with distinct illustrations and typography, yet the entire set leans heavily on the exact same dark forest-green and mustard-yellow color palette across nearly every brief."
+    }
+  }
+}

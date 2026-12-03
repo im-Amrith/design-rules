@@ -1,0 +1,541 @@
+{
+ "pages/A/bike-shop/run1": {
+  "banned_fonts": [],
+  "google_fonts_link": false,
+  "monospace": false,
+  "middle_dots": 0,
+  "arrows": 0,
+  "zero_numbering": 0,
+  "emoji": 0,
+  "exclamations": 0,
+  "hype_words": [],
+  "fake_stats": [],
+  "purple": 0,
+  "hue_gradients": 0,
+  "gradient_text": false,
+  "italic": 0,
+  "transition_all": 0,
+  "off_grid": [
+   -14.0,
+   -6.0,
+   3.0
+  ],
+  "no_tabular": false,
+  "no_reduced_motion": false,
+  "caps_elements": 0,
+  "heading_weight": false,
+  "body_size": false,
+  "_rendered": {
+   "caps": 0,
+   "heading_weight": "600",
+   "heading_font": "\"Funnel Display\", sans-serif",
+   "body_size": "17px",
+   "fonts_loaded": [
+    "Funnel Display",
+    "Host Grotesk"
+   ]
+  }
+ },
+ "pages/A/cli-tool/run1": {
+  "banned_fonts": [],
+  "google_fonts_link": false,
+  "monospace": false,
+  "middle_dots": 0,
+  "arrows": 0,
+  "zero_numbering": 0,
+  "emoji": 0,
+  "exclamations": 0,
+  "hype_words": [],
+  "fake_stats": [],
+  "purple": 0,
+  "hue_gradients": 0,
+  "gradient_text": false,
+  "italic": 0,
+  "transition_all": 0,
+  "off_grid": [
+   5.0,
+   6.0
+  ],
+  "no_tabular": false,
+  "no_reduced_motion": false,
+  "caps_elements": 0,
+  "heading_weight": false,
+  "body_size": false,
+  "_rendered": {
+   "caps": 0,
+   "heading_weight": "600",
+   "heading_font": "\"Funnel Display\", \"Host Grotesk\", sans-serif",
+   "body_size": "17px",
+   "fonts_loaded": [
+    "Funnel Display",
+    "Host Grotesk"
+   ]
+  }
+ },
+ "pages/A/designer-portfolio/run1": {
+  "banned_fonts": [],
+  "google_fonts_link": false,
+  "monospace": false,
+  "middle_dots": 0,
+  "arrows": 0,
+  "zero_numbering": 0,
+  "emoji": 0,
+  "exclamations": 0,
+  "hype_words": [],
+  "fake_stats": [],
+  "purple": 0,
+  "hue_gradients": 0,
+  "gradient_text": false,
+  "italic": 0,
+  "transition_all": 0,
+  "off_grid": [],
+  "no_tabular": false,
+  "no_reduced_motion": false,
+  "caps_elements": 0,
+  "heading_weight": false,
+  "body_size": false,
+  "_rendered": {
+   "caps": 0,
+   "heading_weight": "600",
+   "heading_font": "\"Funnel Display\", \"Host Grotesk\", sans-serif",
+   "body_size": "17px",
+   "fonts_loaded": [
+    "Funnel Display",
+    "Host Grotesk"
+   ]
+  }
+ },
+ "pages/A/habit-app/run1": {
+  "banned_fonts": [],
+  "google_fonts_link": false,
+  "monospace": false,
+  "middle_dots": 0,
+  "arrows": 0,
+  "zero_numbering": 0,
+  "emoji": 0,
+  "exclamations": 0,
+  "hype_words": [],
+  "fake_stats": [],
+  "purple": 0,
+  "hue_gradients": 0,
+  "gradient_text": false,
+  "italic": 0,
+  "transition_all": 0,
+  "off_grid": [
+   -150.0
+  ],
+  "no_tabular": false,
+  "no_reduced_motion": false,
+  "caps_elements": 0,
+  "heading_weight": false,
+  "body_size": false,
+  "_rendered": {
+   "caps": 0,
+   "heading_weight": "600",
+   "heading_font": "\"Funnel Display\", ui-sans-serif, sans-serif",
+   "body_size": "17px",
+   "fonts_loaded": [
+    "Funnel Display",
+    "Host Grotesk"
+   ]
+  }
+ },
+ "pages/A/invoicing-dashboard/run1": {
+  "banned_fonts": [],
+  "google_fonts_link": false,
+  "monospace": false,
+  "middle_dots": 0,
+  "arrows": 0,
+  "zero_numbering": 0,
+  "emoji": 0,
+  "exclamations": 0,
+  "hype_words": [],
+  "fake_stats": [],
+  "purple": 0,
+  "hue_gradients": 0,
+  "gradient_text": false,
+  "italic": 0,
+  "transition_all": 0,
+  "off_grid": [],
+  "no_tabular": false,
+  "no_reduced_motion": false,
+  "caps_elements": 0,
+  "heading_weight": false,
+  "body_size": false,
+  "_rendered": {
+   "caps": 0,
+   "heading_weight": "600",
+   "heading_font": "\"Funnel Display\", \"Host Grotesk\", sans-serif",
+   "body_size": "17px",
+   "fonts_loaded": [
+    "Funnel Display",
+    "Host Grotesk"
+   ]
+  }
+ },
+ "pages/A/music-festival/run1": {
+  "banned_fonts": [],
+  "google_fonts_link": false,
+  "monospace": false,
+  "middle_dots": 0,
+  "arrows": 0,
+  "zero_numbering": 0,
+  "emoji": 0,
+  "exclamations": 0,
+  "hype_words": [],
+  "fake_stats": [],
+  "purple": 0,
+  "hue_gradients": 0,
+  "gradient_text": false,
+  "italic": 0,
+  "transition_all": 0,
+  "off_grid": [
+   3.0
+  ],
+  "no_tabular": false,
+  "no_reduced_motion": false,
+  "caps_elements": 0,
+  "heading_weight": false,
+  "body_size": false,
+  "_rendered": {
+   "caps": 0,
+   "heading_weight": "600",
+   "heading_font": "\"Funnel Display\", \"Helvetica Neue\", Helvetica, sans-serif",
+   "body_size": "17px",
+   "fonts_loaded": [
+    "Funnel Display",
+    "Host Grotesk"
+   ]
+  }
+ },
+ "pages/A/restaurant/run1": {
+  "banned_fonts": [],
+  "google_fonts_link": false,
+  "monospace": false,
+  "middle_dots": 0,
+  "arrows": 0,
+  "zero_numbering": 0,
+  "emoji": 0,
+  "exclamations": 0,
+  "hype_words": [],
+  "fake_stats": [],
+  "purple": 0,
+  "hue_gradients": 1,
+  "gradient_text": false,
+  "italic": 0,
+  "transition_all": 0,
+  "off_grid": [],
+  "no_tabular": false,
+  "no_reduced_motion": false,
+  "caps_elements": 0,
+  "heading_weight": false,
+  "body_size": false,
+  "_rendered": {
+   "caps": 0,
+   "heading_weight": "600",
+   "heading_font": "\"Funnel Display\", ui-sans-serif, sans-serif",
+   "body_size": "17px",
+   "fonts_loaded": [
+    "Funnel Display",
+    "Host Grotesk"
+   ]
+  }
+ },
+ "pages/A/tea-product/run1": {
+  "banned_fonts": [],
+  "google_fonts_link": false,
+  "monospace": false,
+  "middle_dots": 0,
+  "arrows": 0,
+  "zero_numbering": 0,
+  "emoji": 0,
+  "exclamations": 0,
+  "hype_words": [],
+  "fake_stats": [],
+  "purple": 0,
+  "hue_gradients": 0,
+  "gradient_text": false,
+  "italic": 0,
+  "transition_all": 0,
+  "off_grid": [],
+  "no_tabular": false,
+  "no_reduced_motion": false,
+  "caps_elements": 0,
+  "heading_weight": false,
+  "body_size": false,
+  "_rendered": {
+   "caps": 0,
+   "heading_weight": "600",
+   "heading_font": "\"Funnel Display\", \"Host Grotesk\", sans-serif",
+   "body_size": "17px",
+   "fonts_loaded": [
+    "Funnel Display",
+    "Host Grotesk"
+   ]
+  }
+ },
+ "pages/B/bike-shop/run1": {
+  "banned_fonts": [],
+  "google_fonts_link": false,
+  "monospace": false,
+  "middle_dots": 0,
+  "arrows": 0,
+  "zero_numbering": 0,
+  "emoji": 0,
+  "exclamations": 0,
+  "hype_words": [],
+  "fake_stats": [],
+  "purple": 0,
+  "hue_gradients": 0,
+  "gradient_text": false,
+  "italic": 0,
+  "transition_all": 0,
+  "off_grid": [],
+  "no_tabular": false,
+  "no_reduced_motion": false,
+  "caps_elements": 0,
+  "heading_weight": false,
+  "body_size": false,
+  "_rendered": {
+   "caps": 0,
+   "heading_weight": "600",
+   "heading_font": "\"Funnel Display\", ui-sans-serif, sans-serif",
+   "body_size": "17px",
+   "fonts_loaded": [
+    "Funnel Display",
+    "Host Grotesk"
+   ]
+  }
+ },
+ "pages/B/cli-tool/run1": {
+  "banned_fonts": [],
+  "google_fonts_link": false,
+  "monospace": false,
+  "middle_dots": 0,
+  "arrows": 0,
+  "zero_numbering": 0,
+  "emoji": 0,
+  "exclamations": 0,
+  "hype_words": [],
+  "fake_stats": [],
+  "purple": 0,
+  "hue_gradients": 0,
+  "gradient_text": false,
+  "italic": 0,
+  "transition_all": 0,
+  "off_grid": [],
+  "no_tabular": false,
+  "no_reduced_motion": false,
+  "caps_elements": 0,
+  "heading_weight": false,
+  "body_size": false,
+  "_rendered": {
+   "caps": 0,
+   "heading_weight": "600",
+   "heading_font": "\"Funnel Display\", \"Host Grotesk\", sans-serif",
+   "body_size": "17px",
+   "fonts_loaded": [
+    "Funnel Display",
+    "Host Grotesk"
+   ]
+  }
+ },
+ "pages/B/designer-portfolio/run1": {
+  "banned_fonts": [],
+  "google_fonts_link": false,
+  "monospace": false,
+  "middle_dots": 0,
+  "arrows": 0,
+  "zero_numbering": 0,
+  "emoji": 0,
+  "exclamations": 0,
+  "hype_words": [],
+  "fake_stats": [],
+  "purple": 0,
+  "hue_gradients": 0,
+  "gradient_text": false,
+  "italic": 0,
+  "transition_all": 0,
+  "off_grid": [],
+  "no_tabular": false,
+  "no_reduced_motion": false,
+  "caps_elements": 0,
+  "heading_weight": false,
+  "body_size": false,
+  "_rendered": {
+   "caps": 0,
+   "heading_weight": "600",
+   "heading_font": "\"Funnel Display\", sans-serif",
+   "body_size": "17px",
+   "fonts_loaded": [
+    "Funnel Display",
+    "Host Grotesk"
+   ]
+  }
+ },
+ "pages/B/habit-app/run1": {
+  "banned_fonts": [],
+  "google_fonts_link": false,
+  "monospace": false,
+  "middle_dots": 0,
+  "arrows": 0,
+  "zero_numbering": 0,
+  "emoji": 0,
+  "exclamations": 0,
+  "hype_words": [],
+  "fake_stats": [],
+  "purple": 0,
+  "hue_gradients": 0,
+  "gradient_text": false,
+  "italic": 0,
+  "transition_all": 0,
+  "off_grid": [],
+  "no_tabular": false,
+  "no_reduced_motion": false,
+  "caps_elements": 0,
+  "heading_weight": false,
+  "body_size": false,
+  "_rendered": {
+   "caps": 0,
+   "heading_weight": "600",
+   "heading_font": "\"Funnel Display\", \"Host Grotesk\", sans-serif",
+   "body_size": "19px",
+   "fonts_loaded": [
+    "Funnel Display",
+    "Host Grotesk"
+   ]
+  }
+ },
+ "pages/B/invoicing-dashboard/run1": {
+  "banned_fonts": [],
+  "google_fonts_link": false,
+  "monospace": false,
+  "middle_dots": 0,
+  "arrows": 0,
+  "zero_numbering": 0,
+  "emoji": 0,
+  "exclamations": 0,
+  "hype_words": [],
+  "fake_stats": [],
+  "purple": 0,
+  "hue_gradients": 0,
+  "gradient_text": false,
+  "italic": 0,
+  "transition_all": 0,
+  "off_grid": [],
+  "no_tabular": false,
+  "no_reduced_motion": false,
+  "caps_elements": 0,
+  "heading_weight": false,
+  "body_size": true,
+  "_rendered": {
+   "caps": 0,
+   "heading_weight": "600",
+   "heading_font": "\"Funnel Display\", \"Host Grotesk\", sans-serif",
+   "body_size": "14px",
+   "fonts_loaded": [
+    "Funnel Display",
+    "Host Grotesk"
+   ]
+  }
+ },
+ "pages/B/music-festival/run1": {
+  "banned_fonts": [],
+  "google_fonts_link": false,
+  "monospace": false,
+  "middle_dots": 0,
+  "arrows": 0,
+  "zero_numbering": 0,
+  "emoji": 0,
+  "exclamations": 0,
+  "hype_words": [],
+  "fake_stats": [],
+  "purple": 0,
+  "hue_gradients": 0,
+  "gradient_text": false,
+  "italic": 0,
+  "transition_all": 0,
+  "off_grid": [],
+  "no_tabular": false,
+  "no_reduced_motion": false,
+  "caps_elements": 0,
+  "heading_weight": false,
+  "body_size": false,
+  "_rendered": {
+   "caps": 0,
+   "heading_weight": "600",
+   "heading_font": "\"Funnel Display\", sans-serif",
+   "body_size": "17px",
+   "fonts_loaded": [
+    "Funnel Display",
+    "Host Grotesk"
+   ]
+  }
+ },
+ "pages/B/restaurant/run1": {
+  "banned_fonts": [],
+  "google_fonts_link": false,
+  "monospace": false,
+  "middle_dots": 0,
+  "arrows": 0,
+  "zero_numbering": 0,
+  "emoji": 0,
+  "exclamations": 0,
+  "hype_words": [],
+  "fake_stats": [],
+  "purple": 0,
+  "hue_gradients": 0,
+  "gradient_text": false,
+  "italic": 0,
+  "transition_all": 0,
+  "off_grid": [],
+  "no_tabular": false,
+  "no_reduced_motion": false,
+  "caps_elements": 0,
+  "heading_weight": false,
+  "body_size": false,
+  "_rendered": {
+   "caps": 0,
+   "heading_weight": "600",
+   "heading_font": "\"Funnel Display\", \"Host Grotesk\", sans-serif",
+   "body_size": "17px",
+   "fonts_loaded": [
+    "Funnel Display",
+    "Host Grotesk"
+   ]
+  }
+ },
+ "pages/B/tea-product/run1": {
+  "banned_fonts": [],
+  "google_fonts_link": false,
+  "monospace": false,
+  "middle_dots": 0,
+  "arrows": 0,
+  "zero_numbering": 0,
+  "emoji": 0,
+  "exclamations": 0,
+  "hype_words": [],
+  "fake_stats": [],
+  "purple": 0,
+  "hue_gradients": 0,
+  "gradient_text": false,
+  "italic": 0,
+  "transition_all": 0,
+  "off_grid": [],
+  "no_tabular": false,
+  "no_reduced_motion": false,
+  "caps_elements": 0,
+  "heading_weight": false,
+  "body_size": false,
+  "_rendered": {
+   "caps": 0,
+   "heading_weight": "600",
+   "heading_font": "\"Funnel Display\", \"Host Grotesk\", sans-serif",
+   "body_size": "17px",
+   "fonts_loaded": [
+    "Funnel Display",
+    "Host Grotesk"
+   ]
+  }
+ }
+}

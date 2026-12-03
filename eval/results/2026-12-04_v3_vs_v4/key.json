@@ -1,0 +1,104 @@
+{
+ "comparisons": {
+  "C01": {
+   "brief": "restaurant",
+   "run": 1,
+   "left": "B",
+   "right": "A"
+  },
+  "C02": {
+   "brief": "invoicing-dashboard",
+   "run": 1,
+   "left": "A",
+   "right": "B"
+  },
+  "C03": {
+   "brief": "tea-product",
+   "run": 1,
+   "left": "B",
+   "right": "A"
+  },
+  "C04": {
+   "brief": "habit-app",
+   "run": 1,
+   "left": "B",
+   "right": "A"
+  },
+  "C05": {
+   "brief": "music-festival",
+   "run": 1,
+   "left": "B",
+   "right": "A"
+  },
+  "C06": {
+   "brief": "bike-shop",
+   "run": 1,
+   "left": "A",
+   "right": "B"
+  },
+  "C07": {
+   "brief": "bike-shop",
+   "run": 1,
+   "left": "B",
+   "right": "A"
+  },
+  "C08": {
+   "brief": "invoicing-dashboard",
+   "run": 1,
+   "left": "B",
+   "right": "A"
+  },
+  "C09": {
+   "brief": "habit-app",
+   "run": 1,
+   "left": "A",
+   "right": "B"
+  },
+  "C10": {
+   "brief": "restaurant",
+   "run": 1,
+   "left": "A",
+   "right": "B"
+  },
+  "C11": {
+   "brief": "cli-tool",
+   "run": 1,
+   "left": "B",
+   "right": "A"
+  },
+  "C12": {
+   "brief": "designer-portfolio",
+   "run": 1,
+   "left": "B",
+   "right": "A"
+  },
+  "C13": {
+   "brief": "cli-tool",
+   "run": 1,
+   "left": "A",
+   "right": "B"
+  },
+  "C14": {
+   "brief": "music-festival",
+   "run": 1,
+   "left": "A",
+   "right": "B"
+  },
+  "C15": {
+   "brief": "designer-portfolio",
+   "run": 1,
+   "left": "A",
+   "right": "B"
+  },
+  "C16": {
+   "brief": "tea-product",
+   "run": 1,
+   "left": "A",
+   "right": "B"
+  }
+ },
+ "sets": {
+  "X": "B",
+  "Y": "A"
+ }
+}
