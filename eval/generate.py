@@ -44,6 +44,18 @@ def rel(p):
         return p
 
 
+def resolve(ref):
+    """Accept v4, versions/v4, a tag, a branch, origin/<branch> or a commit."""
+    if ref == "none":
+        return ref
+    for cand in (ref, f"versions/{ref}", f"origin/{ref}", f"origin/versions/{ref}"):
+        r = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "-q",
+                            cand + "^{commit}"], capture_output=True, text=True)
+        if r.returncode == 0:
+            return cand
+    sys.exit(f"Can't find version '{ref}'. Run `git fetch origin` and check `git branch -a`.")
+
+
 def git_show(ref, path):
     r = subprocess.run(["git", "-C", str(ROOT), "show", f"{ref}:{path}"],
                        capture_output=True, text=True)
@@ -103,6 +115,7 @@ def main():
                     help="only create the folders and prompts (for building them another way)")
     args = ap.parse_args()
 
+    ref_a, ref_b = resolve(args.a), resolve(args.b)
     briefs = json.loads((EVAL / "briefs.json").read_text())
     if args.briefs:
         want = set(args.briefs.split(","))
@@ -112,7 +125,7 @@ def main():
     out = out if out.is_absolute() else ROOT / out
 
     jobs = []
-    for label, ref in (("A", args.a), ("B", args.b)):
+    for label, ref in (("A", ref_a), ("B", ref_b)):
         for b in briefs:
             for n in range(1, args.runs + 1):
                 folder = out / "pages" / label / b["id"] / f"run{n}"

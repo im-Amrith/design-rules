@@ -12,8 +12,14 @@ plus a test kit to check whether each new version is actually better.
 | `eval/` | The before/after test kit | |
 | `eval/RESULTS.md` | The outside judge's verdict for each tested version | |
 
-Each version is a git tag (`v2`, `v3`, `v4`, …), so you can compare or roll back:
-`git diff v3 v4`, `git checkout v3 -- CLAUDE.md skills/`.
+Each version is a branch, `versions/v2`, `versions/v3`, `versions/v4` and so on, and
+`main` is the current version. To compare or roll back:
+```bash
+git fetch origin
+git diff origin/versions/v3 origin/versions/v4
+git checkout origin/versions/v3 -- CLAUDE.md skills/
+```
+The test kit accepts `v4`, `versions/v4` or any git ref.
 
 ---
 
@@ -36,9 +42,9 @@ Each version is a git tag (`v2`, `v3`, `v4`, …), so you can compare or roll ba
 2. Claude decides, point by point, whether each item is a hard rule (`CLAUDE.md`) or
    guidance (the skill). It flags any conflict with existing rules instead of quietly
    overwriting them.
-3. Claude updates `CHANGELOG.md` and `REELS.md`, commits, and tags the next version on
-   a branch (for example `v5`).
-4. Run the test below. Merge the branch only if the outside judge says to keep it.
+3. Claude updates `CHANGELOG.md` and `REELS.md` and pushes the next version as a new
+   branch (for example `versions/v5`).
+4. Run the test below. Merge it into `main` only if the outside judge says to keep it.
 
 ---
 

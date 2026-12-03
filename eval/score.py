@@ -123,7 +123,13 @@ def main():
 
     notes = ""
     if A != "none" and B != "none":
-        r = subprocess.run(["git", "-C", str(ROOT), "log", "--format=- %s%n%b", f"{A}..{B}"],
+        def ref(v):
+            for c in (v, f"versions/{v}", f"origin/versions/{v}", f"origin/{v}"):
+                if subprocess.run(["git", "-C", str(ROOT), "rev-parse", "-q", "--verify", c],
+                                  capture_output=True).returncode == 0:
+                    return c
+            return v
+        r = subprocess.run(["git", "-C", str(ROOT), "log", "--format=- %s%n%b", f"{ref(A)}..{ref(B)}"],
                            capture_output=True, text=True)
         notes = r.stdout.strip()
     decision = (ROOT / "eval" / "prompts" / "DECISION_PROMPT.md").read_text()

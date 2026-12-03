@@ -1,6 +1,6 @@
 # Changelog
 
-Newest first. Each version is a git tag.
+Newest first. Each version is a branch, `versions/vN`.
 
 ## v4: split into hard rules + a skill
 - **Why:** the single file had grown to 490 lines and loaded in every session, even
