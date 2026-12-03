@@ -16,7 +16,7 @@ Each version is a branch, `versions/v2`, `versions/v3`, `versions/v4` and so on,
 ```bash
 git fetch origin
 git diff origin/versions/v3 origin/versions/v4
-git checkout origin/versions/v3 -- CLAUDE.md skills/
+git checkout origin/versions/v3 -- CLAUDE.md
 ```
 The test kit accepts `v4`, `versions/v4` or any git ref.
 
@@ -115,7 +115,7 @@ This unblinds the answers and writes two files:
 
 Built from unslop by Damir Sokolovsky (CC BY 4.0), Anthropic's frontend-design skill
 (Apache 2.0) and the Instagram reels listed in `REELS.md`. Full credits are at the end
-of the skill.
+of `CLAUDE.md`.
 
 ---
 
