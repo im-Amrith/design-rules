@@ -2,6 +2,9 @@
 
 Newest first. Each version is a branch, `versions/vN`.
 
+## Unreleased (on `next`, not tested yet)
+- (nothing yet)
+
 ## Rollback: main is v3 again (2026-12-04)
 - **Why:** the outside AI judged v4 a large regression. v3 won 14 of 16 comparisons
   overall, with 100% swap consistency, and the verdict was to roll back with high

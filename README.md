@@ -30,14 +30,28 @@ The test kit accepts `v4`, `versions/v4` or any git ref.
 
 ---
 
-## Add a new reel
+## Add new reels (no testing until asked)
 
-1. Send the reel to Claude and ask it to update the rules.
-2. Claude adds each point to the right section of `CLAUDE.md`. It flags any conflict
-   with existing rules instead of quietly overwriting them.
-3. Claude updates `CHANGELOG.md` and `REELS.md` and pushes the next version as a new
-   branch (for example `versions/v5`).
-4. Run the test below. Merge it into `main` only if the outside judge says to keep it.
+1. **Send reels any time.** For each one, Claude:
+   - adds what matters to the `next` branch (`CLAUDE.md`, `REELS.md`);
+   - logs each change in `CHANGELOG.md` under **Unreleased**, with an ID (N1, N2, …)
+     and a one-line note on what it should improve;
+   - flags any conflict with existing rules instead of quietly overwriting them.
+2. **No tests run per reel.** Changes pile up on `next`.
+3. **"Run the evaluation"** tests everything in **Unreleased** at once, as below.
+
+### How a batched test stays cheap and readable
+- **Briefs chosen for the changes.** Only the 4 to 6 briefs where the changes should
+  show are built. For example, a backgrounds change needs a landing page, not the
+  dashboard.
+- **Questions per change.** The judge prompt gets one extra question per change ID
+  ("Does N3's texture help or hurt here?"). The verdict then says which changes helped
+  and which hurt, not just "new vs old".
+- **Rule checks per change.** Where a change is measurable (for example monospace only
+  in code blocks), the checker counts it.
+- **Isolate only the doubtful ones.** If one change looks harmful, rebuild only the
+  briefs it affects with that change removed. This is cheaper than re-running
+  everything.
 
 ---
 
