@@ -18,7 +18,7 @@ FAKE_STAT_RE = re.compile(r"(\d{1,3}(?:,\d{3})+\+|\d+k\+|99(?:\.\d+)?%|24/7|\b10
 RULES = [
     ("banned_fonts", "Banned fonts named in CSS", "list"),
     ("google_fonts_link", "Links to Google Fonts", "bool"),
-    ("monospace", "Monospace used", "bool"),
+    ("mono_outside_code", "Monospace outside code", "count"),
     ("caps_elements", "Text rendered in ALL CAPS", "count"),
     ("middle_dots", "Middle dots in text", "count"),
     ("arrows", "Arrow characters in text", "count"),
@@ -37,7 +37,13 @@ RULES = [
     ("no_reduced_motion", "No reduced-motion handling", "bool"),
     ("heading_weight", "Heading weight not 600", "bool"),
     ("body_size", "Running text outside 17-20px", "bool"),
+    ("orphan_headlines", "Headings ending in one stranded word", "count"),
+    ("low_contrast", "Text below contrast minimum", "count"),
 ]
+
+# measured for per-change reports, not counted as rule failures
+INFO = ["mono_in_code", "no_direction", "no_text_wrap", "loading_signals", "css_tokens",
+        "raw_hex_outside_tokens"]
 
 
 def _rgb(h):
@@ -84,7 +90,6 @@ def static_scan(src):
     return {
         "banned_fonts": sorted({f for f in BANNED_FONTS if re.search(r"\b" + re.escape(f) + r"\b", fonts)}),
         "google_fonts_link": "fonts.googleapis.com" in low or "fonts.gstatic.com" in low,
-        "monospace": bool(re.search(r"monospace|\bmono\b|courier|consolas", fonts)),
         "middle_dots": text.count("·") + text.count("•"),
         "arrows": len(re.findall("[→↗➜»]", text)),
         "zero_numbering": len(re.findall(r"(?<![\d.,:/])0[1-9](?![\d.,:/%])", text)),
@@ -100,10 +105,20 @@ def static_scan(src):
         "off_grid": off,
         "no_tabular": "tabular-nums" not in low,
         "no_reduced_motion": "prefers-reduced-motion" not in low,
+        "no_text_wrap": not re.search(r"text-wrap(?:-style)?\s*:\s*balance", css, re.I),
+        "no_direction": not any(re.search(r"world", c, re.I) and re.search(r"signature|moment", c, re.I)
+                                for c in re.findall(r"<!--(.*?)-->|/\*(.*?)\*/", src, re.S) for c in [c[0] or c[1]]),
+        "loading_signals": len({k for k in ("aria-busy", "aria-live", "skeleton", "is-loading",
+                                            "loading", "saving", "spinner", "progress", ":disabled",
+                                            "role=\"status\"", "toast")
+                                if k in low}),
+        "css_tokens": len(set(re.findall(r"(--[\w-]+)\s*:", css))),
+        "raw_hex_outside_tokens": len(re.findall(r"(?<!--)(?<![\w-])(?:[a-z-]+)\s*:\s*[^;{}]*#[0-9a-fA-F]{3,6}\b",
+                                                 re.sub(r"--[\w-]+\s*:[^;}]*", "", css))),
     }
 
 
-RENDER_JS = """() => {
+RENDER_JS = r"""() => {
   const h = document.querySelector('h1') || document.querySelector('h2');
   let caps = 0; const sizes = {};
   for (const el of document.querySelectorAll('body *')) {
@@ -114,8 +129,72 @@ RENDER_JS = """() => {
     if (el.matches('p') && t.length > 80) sizes[s.fontSize] = (sizes[s.fontSize] || 0) + t.length;
   }
   const hs = h ? getComputedStyle(h) : null;
+  // monospace outside code
+  const isMono = f => /mono|courier|consolas|menlo/i.test(f.split(',')[0]);
+  let monoOut = 0, monoCode = 0;
+  for (const el of document.querySelectorAll('body *')) {
+    const t = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
+    if (!t) continue;
+    if (!isMono(getComputedStyle(el).fontFamily)) continue;
+    if (el.closest('code,pre,kbd,samp')) monoCode++; else monoOut++;
+  }
+  // headings whose last line is a single word
+  let orphans = 0;
+  for (const hd of document.querySelectorAll('h1,h2,h3')) {
+    const r0 = hd.getBoundingClientRect();
+    if (!r0.width || getComputedStyle(hd).visibility === 'hidden') continue;
+    const walker = document.createTreeWalker(hd, NodeFilter.SHOW_TEXT);
+    const tops = [];
+    let n;
+    while ((n = walker.nextNode())) {
+      const re = /\S+/g; let m;
+      while ((m = re.exec(n.textContent))) {
+        const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length);
+        const rr = rg.getBoundingClientRect(); if (rr.width) tops.push(Math.round(rr.top));
+      }
+    }
+    if (tops.length > 2) {
+      const last = Math.max(...tops), lines = new Set(tops).size;
+      if (lines > 1 && tops.filter(t => Math.abs(t - last) < 4).length === 1) orphans++;
+    }
+  }
+  // text contrast against the nearest solid background
+  const parse = c => { const m = c.match(/[\d.]+/g); return m ? m.map(Number) : [0,0,0,0]; };
+  const lum = ([r,g,b]) => { const f = v => { v/=255; return v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4; }; return .2126*f(r)+.7152*f(g)+.0722*f(b); };
+  let low = 0;
+  for (const el of document.querySelectorAll('body *')) {
+    const t = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
+    if (t.length < 2) continue;
+    const st = getComputedStyle(el), rr = el.getBoundingClientRect();
+    if (!rr.width || st.visibility === 'hidden' || parseFloat(st.opacity) === 0) continue;
+    let bg = null, p = el, unknown = false;
+    // text drawn over a picture can't be judged from CSS colors alone
+    const cx = rr.left + rr.width / 2, cy = rr.top + rr.height / 2;
+    if (cy > 0 && cy < innerHeight) {
+      const stack = document.elementsFromPoint(cx, cy);
+      const i = stack.indexOf(el);
+      if (stack.slice(i + 1).some(x => x.matches('img,svg,canvas,video,picture') || x.closest('svg'))) continue;
+    }
+    while (p) {
+      const ps = getComputedStyle(p);
+      if (ps.backgroundImage && ps.backgroundImage !== 'none') { unknown = true; break; }
+      const c = parse(ps.backgroundColor);
+      if (c.length < 4 || c[3] > .9) { bg = c; break; }
+      p = p.parentElement;
+    }
+    if (unknown) continue;
+    bg = bg || [255,255,255];
+    const fg = parse(st.color);
+    const a = fg.length > 3 ? fg[3] : 1;
+    const mix = [0,1,2].map(i => fg[i]*a + bg[i]*(1-a));
+    const L1 = lum(mix), L2 = lum(bg);
+    const ratio = (Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05);
+    const big = parseFloat(st.fontSize) >= 24;
+    if (ratio < (big ? 3 : 4.5)) low++;
+  }
   const top = Object.entries(sizes).sort((a, b) => b[1] - a[1])[0];
-  return { caps, heading_weight: hs ? hs.fontWeight : null,
+  return { caps, mono_outside_code: monoOut, mono_in_code: monoCode, orphans, low,
+           heading_weight: hs ? hs.fontWeight : null,
            heading_font: hs ? hs.fontFamily : null,
            body_size: top ? top[0] : null,
            fonts_loaded: [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family) };
@@ -128,6 +207,10 @@ def check_page(html_path, page):
     res = static_scan(src)
     r = page.evaluate(RENDER_JS)
     res["caps_elements"] = r["caps"]
+    res["mono_outside_code"] = r["mono_outside_code"]
+    res["mono_in_code"] = r["mono_in_code"]
+    res["orphan_headlines"] = r["orphans"]
+    res["low_contrast"] = r["low"]
     res["heading_weight"] = r["heading_weight"] not in (None, "600")
     bs = r["body_size"]
     # running text should be 17px; 18-20px hero subheads are allowed

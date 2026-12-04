@@ -111,6 +111,8 @@ def main():
     ap.add_argument("--model", default="", help="model for the builder, e.g. sonnet")
     ap.add_argument("--timeout", type=int, default=900)
     ap.add_argument("--out", default="")
+    ap.add_argument("--reuse-a", default="",
+                    help="earlier run folder whose A pages to reuse (same A version and builder)")
     ap.add_argument("--prepare-only", action="store_true",
                     help="only create the folders and prompts (for building them another way)")
     args = ap.parse_args()
@@ -125,15 +127,23 @@ def main():
     out = out if out.is_absolute() else ROOT / out
 
     jobs = []
+    reuse = Path(args.reuse_a).resolve() if args.reuse_a else None
     for label, ref in (("A", ref_a), ("B", ref_b)):
         for b in briefs:
             for n in range(1, args.runs + 1):
                 folder = out / "pages" / label / b["id"] / f"run{n}"
+                old = reuse / "pages" / "A" / b["id"] / f"run{n}" if reuse else None
+                if label == "A" and old and (old / "index.html").exists():
+                    shutil.copytree(old, folder, dirs_exist_ok=True,
+                                    ignore=shutil.ignore_patterns("*.png"))
+                    print(f"reused {rel(folder)} from {rel(old)}")
+                    continue
                 prepare(folder, ref)
                 jobs.append({"folder": folder, "brief": b})
 
     (out / "meta.json").write_text(json.dumps({
         "A": args.a, "B": args.b, "runs": args.runs, "model": args.model or "default",
+        "reused_a_from": str(reuse) if reuse else None,
         "briefs": briefs, "created": stamp}, indent=1))
     if args.prepare_only:
         for j in jobs:

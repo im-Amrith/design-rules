@@ -35,9 +35,15 @@ Work through it in this order:
    sense? Flag anything surprising.
 5. **Verdict.** Give `KEEP B`, `ROLL BACK TO A` or `KEEP B WITH CHANGES`. Add a
    confidence (low, medium or high) and the 3–5 sentences that matter most.
-6. **Changes to make.** If you choose `KEEP B WITH CHANGES`, list the specific edits to
+6. **Per change.** If the input has per-change tables (change IDs such as N1, N2, …),
+   give each change ID one line: `KEEP`, `DROP` or `UNCLEAR`, with the reason. Base it
+   on that change's extra questions and measured signals, not on the overall result
+   alone. A change can be worth keeping even if B lost overall, and the reverse.
+   Name any changes that should be isolated in a small follow-up test (`UNCLEAR`, or
+   suspected of dragging the rest down).
+7. **Changes to make.** If you choose `KEEP B WITH CHANGES`, list the specific edits to
    the rules, each as one line.
-7. **Next test.** Is a further test run needed (more runs, other briefs)? If so, say
+8. **Next test.** Is a further test run needed (more runs, other briefs)? If so, say
    what it should test.
 
-Keep the answer under about 400 words. Don't restate the tables.
+Keep the answer under about 500 words. Don't restate the tables.
