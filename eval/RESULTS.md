@@ -5,6 +5,7 @@ One entry per before/after test. The verdict comes from the outside AI, not from
 | Date | A (before) | B (after) | Briefs × runs | Judge | B overall win rate | Swap consistency | Rule failures A → B | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-04 | v3 | v4 | 8 × 1 | Outside AI (you ran it) | 12% (2 of 16) | 100% (8 of 8) | 5 → 1 | **ROLL BACK TO A** (high confidence) |
+| 2026-12-05 | v3 | next (N1–N12) | 5 × 1 (A reused) | Outside AI (you ran it) | 40% (4 of 10) | 100% (5 of 5) | 10 → 4 | *pending* |
 
 ## How to fill in a row
 - The numbers come from `eval/runs/<run>/summary.md`.
@@ -34,3 +35,9 @@ Verdict from the outside AI: **ROLL BACK TO A (v3)**, high confidence.
 
 Action taken: `main` restored to v3 (single CLAUDE.md, skill removed). `versions/v4`
 is kept for reference.
+
+## 2026-12-05: next (N1–N12) vs v3
+
+Files: `eval/results/2026-12-05_next_vs_v3/`. The first test with per-change questions and code measures.
+
+Verdict: *pending*

@@ -1,0 +1,35 @@
+{
+  "questions": [
+    {"key": "q_code", "changes": ["N1"], "briefs": ["cli-tool"],
+     "text": "Code: which side presents commands and code more like a real developer tool (clearly code, readable, easy to copy), without code styling leaking into ordinary labels or numbers?"},
+    {"key": "q_wrap", "changes": ["N5"], "briefs": "all",
+     "text": "Headline wrapping: which side's headlines break more naturally, at phrase boundaries and with no single word stranded on the last line?"},
+    {"key": "q_filler", "changes": ["N3"], "briefs": "all",
+     "text": "Filler: which side has fewer badges, labels or decorations that add no information?"},
+    {"key": "q_emphasis", "changes": ["N4"], "briefs": "all",
+     "text": "Emphasis: on which side is the main feature clearly the biggest thing, and the main button clearly the strongest action in its view?"},
+    {"key": "q_contrast", "changes": ["N6"], "briefs": "all",
+     "text": "Text contrast: which side keeps all text, including small grey text and placeholders, easy to read?"},
+    {"key": "q_alignment", "changes": ["N7"], "briefs": ["habit-app", "invoicing-dashboard"],
+     "text": "Optical alignment: which side's icons, buttons and text line up better to the eye?"},
+    {"key": "q_moment", "changes": ["N10", "N11", "N12"], "briefs": ["designer-portfolio", "music-festival"],
+     "text": "Showpiece: which side has the stronger signature visual moment that shows real content (the work, the lineup), without generic effects like glows, beams, sparkles or abstract blobs?"}
+  ],
+  "metrics": [
+    {"metric": "mono_outside_code", "changes": ["N1"], "better": "lower", "label": "Monospace text outside code, pre and kbd"},
+    {"metric": "mono_in_code", "changes": ["N1"], "better": "higher", "label": "Code elements set in monospace"},
+    {"metric": "no_direction", "changes": ["N2"], "better": "lower", "label": "Pages without a written direction in the file"},
+    {"metric": "orphan_headlines", "changes": ["N5"], "better": "lower", "label": "Headings ending in one stranded word (desktop)"},
+    {"metric": "no_text_wrap", "changes": ["N5"], "better": "lower", "label": "Pages without text-wrap: balance"},
+    {"metric": "low_contrast", "changes": ["N6"], "better": "lower", "label": "Text elements below 4.5:1 (3:1 at 24px and up)"},
+    {"metric": "loading_signals", "changes": ["N8"], "better": "higher", "label": "Loading, saving and feedback signals in the code"},
+    {"metric": "css_tokens", "changes": ["N9"], "better": "higher", "label": "CSS custom properties defined"},
+    {"metric": "raw_hex_outside_tokens", "changes": ["N9"], "better": "lower", "label": "Raw hex colors used outside token definitions"}
+  ],
+  "not_judged": {
+    "N2": "Writing the direction first is a process change; it is checked by the 'written direction' metric.",
+    "N8": "Loading and feedback states need interaction, which screenshots don't show; checked by code signals only.",
+    "N9": "Tokens are internal code structure; checked by code metrics only.",
+    "N12": "The effects are motion; screenshots show only their static frame."
+  }
+}

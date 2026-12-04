@@ -1,0 +1,35 @@
+{
+ "A": "v3",
+ "B": "next",
+ "runs": 1,
+ "model": "default",
+ "reused_a_from": "/home/claude/design-rules/eval/runs/first_v3_vs_v4",
+ "briefs": [
+  {
+   "id": "invoicing-dashboard",
+   "kind": "app dashboard",
+   "brief": "Build the main dashboard screen for \"Ledgerly\", an invoicing and cash-flow app used by small design studios. Show money owed, overdue invoices, cash coming in over the next weeks, recent invoices and clients. Use plausible mock data."
+  },
+  {
+   "id": "designer-portfolio",
+   "kind": "portfolio",
+   "brief": "Build a personal portfolio homepage for Meera Iyer, a freelance product designer in Bengaluru who designs mobile apps for healthcare and fintech startups. Include an intro, 3-4 selected projects with short case-study blurbs, a little about her process, and contact. Use plausible content."
+  },
+  {
+   "id": "cli-tool",
+   "kind": "developer tool landing page",
+   "brief": "Build the landing page for \"pgsnap\", an open-source command-line tool that takes instant, consistent snapshots of a Postgres database for local development and restores them in seconds. Show installation, a short usage example, how it works, and links to docs and GitHub."
+  },
+  {
+   "id": "habit-app",
+   "kind": "mobile app marketing page",
+   "brief": "Build the marketing page for \"Tally\", an iPhone and Android app that helps people build one habit at a time with a daily check-in and a weekly reflection. Show what the app looks like, how it works, pricing (free + Pro at Rs 199/month), and download buttons."
+  },
+  {
+   "id": "music-festival",
+   "kind": "event page",
+   "brief": "Build the page for \"Monsoon Sessions 2027\", a two-day independent music festival in Shillong in July. Include lineup, schedule by day and stage, tickets (day pass and weekend pass), getting there, and FAQs."
+  }
+ ],
+ "created": "20261205-0043"
+}
