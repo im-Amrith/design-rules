@@ -3,7 +3,35 @@
 Newest first. Each version is a branch, `versions/vN`.
 
 ## Unreleased (on `next`, not tested yet)
-- (nothing yet)
+
+| ID | Change | Status | Briefs that show it |
+| --- | --- | --- | --- |
+| N3 | Filler banned: empty badges, redundant labels, embellishments | UNCLEAR on 2026-12-05 (lost 2–4, judge answers echoed the overall pick) | bike-shop, habit-app, restaurant |
+| N4 | Main feature gets the most space; main button is the most emphasized element | UNCLEAR on 2026-12-05 (lost 4–6, same echo) | habit-app, tea-product |
+| N7 | Optical alignment: icons, play buttons, quotes | UNCLEAR on 2026-12-05 (2–2) | habit-app, invoicing-dashboard |
+| N13 | The signature detail stays small, is attached to a real element, and never crowds the main content or floats as a callout | New, from the 2026-12-05 judge's "changes to make" | invoicing-dashboard, designer-portfolio |
+
+Parked on branch `parked/n10-n12`, not on `next`: N10 (more tools), N11 (limits for
+Aceternity/Magic UI, 3D and Lenis) and N12 (signature effects). The 2026-12-05 verdict
+was DROP / UNCLEAR: they lost the showpiece question 0–4 and encouraged distracting
+props. Test them on their own before bringing any back.
+
+## v5: v3 plus six tested changes (2026-12-05)
+- **Outside judge's verdict:** KEEP B WITH CHANGES, medium confidence. Six changes kept:
+  - **N1:** monospace only for code, commands, paths and keyboard input. Won the code
+    question 2–0; 0 → 65 code elements set in mono.
+  - **N2:** write the direction, token plan and variety check before any code.
+  - **N5:** `text-wrap: balance`, no one-word last lines. 7 → 0 stranded headline
+    words.
+  - **N6:** every text role passes contrast. 36 → 0 text elements below the minimum.
+  - **N8:** loading, saving and error states, with feedback where the action
+    happened. 3 → 17 signals in the code.
+  - **N9:** design tokens as CSS custom properties, named by role. 94 → 304 tokens;
+    68 → 7 raw hex values.
+- **Overall result:** B lost 4–6 overall, with 100% swap consistency, and rule
+  failures fell from 10 to 4. The losses came from heavy-handed signature details,
+  which N13 on `next` addresses.
+- **Details:** `eval/results/2026-12-05_next_vs_v3/`.
 
 ## Rollback: main is v3 again (2026-12-04)
 - **Why:** the outside AI judged v4 a large regression. v3 won 14 of 16 comparisons

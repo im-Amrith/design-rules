@@ -49,7 +49,11 @@ and confirm it with me before designing.
    - a pale grey-green or grey-blue background;
    - text on the left with a picture on the right;
    - one filled button next to one outlined button.
-4. Show me the direction and plan, and wait for my answer before building, unless
+4. **Write it out first [N2].** Put the five direction lines, the token plan and the
+   variety check in your reply, or in a comment at the top of the main file, before
+   writing any HTML, CSS or components. Never skip this, even when told to just build
+   it; "just build it" only skips waiting for my answer.
+5. Show me the direction and plan, and wait for my answer before building, unless
    I've said to just build it.
 
 ### Redesigning an existing screen
@@ -86,6 +90,9 @@ Bricolage Grotesque, Newsreader or `system-ui`.
 - Never put a single word or phrase of a heading in a serif italic, or in a different
   color or weight. No italic for emphasis anywhere.
 - No monospace for numbers, dates or labels. Use `font-variant-numeric: tabular-nums`.
+- **Monospace only for code [N1]:** code blocks, terminal commands, file paths and
+  keyboard input. Use one self-hosted mono family (for example JetBrains Mono or
+  IBM Plex Mono), and never use it anywhere else.
 - One number format across the screen. If one figure is `$48,210`, the next isn't
   `$124,860.40`.
 - No uppercase label (eyebrow) above headings. No tiny tracked ALL CAPS labels
@@ -97,6 +104,10 @@ Bricolage Grotesque, Newsreader or `system-ui`.
   No 700 to 900 headings.
 - Only large display text gets negative letter-spacing. Small text never does.
 - Treat the headline type as part of the design, not just a way to deliver words.
+- **Headlines wrap properly [N5]:** `text-wrap: balance` on headings and
+  `text-wrap: pretty` on paragraphs. Never leave one word alone on the last line. Break
+  at phrase boundaries, using `<br>` or `&nbsp;` where needed. Check this at desktop
+  and mobile widths.
 
 ### Loading fonts
 Self-host the font files with `@font-face` or the framework's font loader (for
@@ -173,7 +184,23 @@ If yes, push the direction harder in the copy, the visual and the signature deta
 
 ---
 
-## 4. Spacing
+## 4. Design tokens and spacing
+
+### Tokens [N9]
+
+- Define the system once, as CSS custom properties (or the framework's theme):
+  - colors, by role;
+  - the type scale;
+  - the spacing scale;
+  - radii;
+  - shadows;
+  - the easing curve and durations.
+- Components use only tokens. No raw hex values, pixel sizes or durations scattered
+  through components.
+- Name tokens by role (`--text-muted`, `--surface-raised`, `--space-4`), not by look
+  (`--grey-light`).
+
+### Spacing
 
 - **4-point grid.** Every margin, padding, gap and fixed height is a multiple of 4.
   Scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128.
@@ -199,7 +226,10 @@ If yes, push the direction harder in the copy, the visual and the signature deta
   Keep saturation very low so no surface reads as a color on its own.
 - In apps and dashboards, keep backgrounds, surfaces, borders and text close to grey.
   The content carries the color. Landing pages can tint surfaces a bit more.
-- Three text roles: primary, secondary, muted.
+- Three text roles: primary, secondary, muted. **Every text role passes contrast [N6]:**
+  4.5:1 for normal text, including muted text, placeholders and disabled-looking
+  labels that still carry information, and 3:1 for text 24px and larger. Pale grey
+  on white is the most common failure.
 - **One accent** in the chrome, used rarely: the primary action, the selection, or the
   one number that matters. Take it from the real brand color, or from the world.
 - Text on the accent, and the accent used as text, must reach 4.5:1 contrast.
@@ -431,6 +461,14 @@ They are not the design. Everything you take must be restyled to this file.
 - Animate only `transform`, `opacity`, `color`, `background-color` and `border-color`.
   Never width, height, top, left, margins or large blurs.
 - Respect `prefers-reduced-motion`.
+- **Loading states and feedback [N8]:**
+  - Anything that loads or saves has a visible state.
+  - Skeletons match the shape of the real content and stay static (no shimmer).
+  - Buttons show progress in place and keep their width.
+  - After an action, give short feedback where it happened: the value updates, a
+    check appears, a row moves. Use a toast only when the change happened somewhere
+    out of view.
+  - Errors appear next to what failed.
 
 ---
 
@@ -468,6 +506,11 @@ They are not the design. Everything you take must be restyled to this file.
 - [ ] No bouncing or looping motion; one easing curve; reduced motion respected
 - [ ] At most one background texture family, taken from the product's world, used where the moment is, with text kept readable
 - [ ] Library components restyled to the project (fonts, colors, radius, spacing, easing); one showpiece per page; installed from official sources
+- [ ] Direction, token plan and variety check written out before any code [N2]
+- [ ] Monospace only in code, commands, paths and keyboard input [N1]
+- [ ] Headlines balanced, no one-word last lines [N5]; every text role passes contrast [N6]
+- [ ] Loading, saving and error states exist; feedback appears where the action happened [N8]
+- [ ] Colors, type, spacing, radii and motion come from tokens [N9]
 - [ ] Template test passed: the screen couldn't belong to another product
 
 ---
@@ -483,8 +526,9 @@ They are not the design. Everything you take must be restyled to this file.
   AI slop website" (https://www.instagram.com/reel/Df-a8cRBQ_x/).
 - @bendoescareer reel: "5 Websites Every Vibe Coder Should Know"
   (https://www.instagram.com/reels/DgKmsp3xCkv/).
-- @charles.unemployed reel: "22 Backgrounds to Make Designs Less Flat"
-  (https://www.instagram.com/reels/DffEWqKhKWo/).
+- @charles.unemployed reels: "22 Backgrounds to Make Designs Less Flat"
+  (https://www.instagram.com/reels/DffEWqKhKWo/) and "20 Ways to Unslop AI Designs"
+  (https://www.instagram.com/reels/DfcnAJFhAa1/).
 - Where these sources disagree, this file follows the Typography section. For example,
   unslop suggests mono for figures and fonts like Inter or Instrument Serif; those are
   overridden here.
