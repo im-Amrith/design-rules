@@ -364,6 +364,13 @@ Words are there to make things easier to understand and use, not to decorate.
 - The logo is the product name in the heading font, plus a simple flat mark if there
   is one. No gradient wordmark, no sparkle tile, no glossy orb.
 - The signature detail appears where it belongs and nowhere else.
+- **The signature detail stays small and supports the content [N13]:**
+  - On app screens and dashboards, it never takes more space or attention than the
+    main chart or data. It decorates a real element and never becomes a panel of its
+    own.
+  - On mock-ups and previews, it's attached to the element it marks, never a floating
+    callout or pill over the picture.
+  - If removing it makes the main task clearer, remove it.
 
 ---
 
@@ -436,18 +443,6 @@ They are not the design. Everything you take must be restyled to this file.
 | **Apache ECharts**, echarts.apache.org | Almost any chart, including 3D globes and large datasets | Framework-free. Apache 2.0. |
 | **Anime.js**, animejs.com | Animating anything: SVG, DOM, timelines, staggers | Framework-free. MIT. |
 
-**More tools [N10]**, by job. Check each one's licence and current install
-instructions on its official site.
-
-| Job | Tools | Use when |
-| --- | --- | --- |
-| Timeline and scroll animation | **GSAP**, **Motion** (formerly Framer Motion), Anime.js, **Theatre.js** (visual sequencing for 3D scenes) | One orchestrated sequence, a scroll-linked reveal, or animating a 3D scene |
-| Vector animation files | **Rive** (interactive, state-machine driven), **Lottie** (After Effects exports) | An illustrated moment, an animated product demo or an expressive icon state. Use Rive when it needs to react to input |
-| 3D and WebGL | **Three.js**, **React Three Fiber** (Three.js for React), **Babylon.js**, **OGL** (tiny WebGL), **Spline** (design 3D in the browser and embed it), custom **shaders** | A real 3D object from the product's world is the hero moment: the product itself, a material, a place |
-| 2D canvas and creative coding | **PixiJS** (fast 2D WebGL), **p5.js** (generative sketches) | Generative backgrounds from Section 11, particle or pixel effects, playful interactive moments |
-| Smooth scrolling | **Lenis** | Long storytelling pages with pinned or scroll-linked sections. Not on apps, dashboards or docs |
-| Component kits | **shadcn/ui** (accessible base components you own), **Aceternity UI**, **Magic UI**, React Bits | shadcn/ui is the default base for React apps. For Aceternity and Magic UI, see the warning below |
-
 ### Rules for library code
 - **Restyle everything to the project:** swap in the two project fonts, the palette,
   the radius scale, the 4px spacing and the one easing curve. Library demos ship with
@@ -472,49 +467,6 @@ instructions on its official site.
   reduced motion.
 - **Bundle cost:** don't pull in three.js or a 3D library for a small effect. If an
   effect adds more than about 100 KB, it has to be the page's main moment.
-- **Aceternity UI and Magic UI [N11]:** many of their showcase components are the
-  exact tells in Section 3: beams, meteors, sparkles, glowing borders, gradient text,
-  spotlights, marquee logo walls, number tickers for made-up stats. Never take those.
-  Take only structural pieces (layouts, accordions, tabs, a single tasteful reveal),
-  and restyle them fully.
-- **3D, WebGL and shaders [N11]:**
-  - One 3D or shader moment per site, and it must show something from the product's
-    world. Never an abstract blob, orb or floating shape.
-  - Give a static fallback image for low-power devices and reduced motion.
-  - Lazy-load the 3D library and pause rendering when it's off-screen.
-  - Keep the first screen usable before it loads.
-  - Spline embeds are heavy: export only the scene you need, and test the page weight.
-- **Signature effects [N12]:** showpiece interactions, mostly from portfolio and
-  creative sites. Each one can be *the* moment of a page.
-
-  | Effect | What it is | Fits | Build with |
-  | --- | --- | --- | --- |
-  | Dot matrix reveal | An image or headline appears as a grid of dots that fills in or resolves | Tech, music, print, event pages | Canvas, PixiJS, CSS mask grid |
-  | Liquid distortion | An image ripples or warps under the cursor or on hover | Photography, fashion, water, drinks | WebGL shader, OGL, Three.js |
-  | Particle morph | Particles flow from one shape into another (logo to product, word to object) | Product launches, brand moments | Three.js / R3F points, PixiJS |
-  | Record wall | A dense, scrollable wall of covers or tiles (albums, books, posters) | Music, publishing, film, collections | CSS grid with GSAP or Motion |
-  | Rift transition | The screen splits or tears open to reveal the next section or page | Portfolios, case-study transitions | Clip-path and GSAP, WebGL |
-  | Floral scramble | Text or shapes scramble and then resolve, often with organic or ornamental forms | Florists, fashion, playful brands | GSAP text effects, SVG |
-  | Grid collage | Work or photos laid out as a shifting, uneven collage grid | Portfolios, studios, galleries | CSS grid with Motion or GSAP Flip |
-  | Book flip | Pages turn like a real book or magazine | Publishing, menus, lookbooks, case studies | CSS 3D transforms, GSAP |
-  | Warped grid | A grid of lines or tiles that bends around the cursor or on scroll | Architecture, engineering, data, tech | Canvas, WebGL shader |
-  | Walkthrough zoom | Scrolling zooms continuously into a scene or the product, layer after layer | Product stories, spaces, real estate | GSAP ScrollTrigger, Three.js camera |
-
-  Rules for using them:
-  - **One per site.** It counts as the page's one showpiece, so nothing else competes.
-  - **It reveals real content:** the work, the product, the menu or the lineup. It is
-    never decoration over nothing.
-  - **Match it to the world** from the direction lines. A book flip for a publisher,
-    not for a fintech app.
-  - **Where they fit:** portfolios, launches, events and creative brands. Not app
-    screens, dashboards or docs.
-  - **Reduced motion and touch** get a calm static version that still shows the
-    content.
-  - **Keep it fast:** the first screen stays usable before the effect loads, and
-    rendering stops when it's off-screen.
-- **Smooth scrolling (Lenis) [N11]:** opt-in only, for long story pages. Keep native
-  scrolling for keyboard, find-in-page and anchors. Turn it off under
-  `prefers-reduced-motion`. Never combine it with parallax, which stays banned.
 
 ---
 
@@ -582,6 +534,10 @@ instructions on its official site.
 - [ ] Direction, token plan and variety check written out before any code [N2]
 - [ ] Monospace only in code, commands, paths and keyboard input [N1]
 - [ ] Headlines balanced, no one-word last lines [N5]; every text role passes contrast [N6]
+- [ ] No filler badges, redundant labels or embellishments [N3]
+- [ ] Main feature is the biggest thing; the main button is the most emphasized element [N4]
+- [ ] Icons, play buttons and quotes aligned by eye [N7]
+- [ ] Signature detail is small, attached to a real element, and never crowds the main content [N13]
 - [ ] Loading, saving and error states exist; feedback appears where the action happened [N8]
 - [ ] Colors, type, spacing, radii and motion come from tokens [N9]
 - [ ] Template test passed: the screen couldn't belong to another product
