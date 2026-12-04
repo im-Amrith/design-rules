@@ -19,6 +19,7 @@ should improve and the briefs where it should show.
 | N8 | Loading, saving and error states; feedback where the action happened | unslop reel #19, #20 | Apps feel finished | invoicing-dashboard, tea-product |
 | N9 | Design tokens as CSS custom properties, named by role | unslop reel #5 | Consistency | invoicing-dashboard |
 | N10 | 14 more tools by job (GSAP, Motion, Rive, Lottie, Three.js, R3F, Spline, PixiJS, Lenis, shadcn/ui and others) | tools reel | Richer hero moments | music-festival, bike-shop |
+| N12 | 10 signature effects (dot matrix reveal, liquid distortion, particle morph, record wall, rift transition, floral scramble, grid collage, book flip, warped grid, walkthrough zoom) with rules: one per site, real content, matched to the world | effects reel | Richer moments on creative pages | designer-portfolio, music-festival |
 | N11 | Limits for Aceternity/Magic UI, 3D/WebGL/shaders and Lenis smooth scroll | tools reel (conflicts with the bans in Section 3) | Keeps new tools from bringing slop back | music-festival, bike-shop |
 
 **Conflicts resolved:**

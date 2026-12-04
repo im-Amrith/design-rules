@@ -484,6 +484,34 @@ instructions on its official site.
   - Lazy-load the 3D library and pause rendering when it's off-screen.
   - Keep the first screen usable before it loads.
   - Spline embeds are heavy: export only the scene you need, and test the page weight.
+- **Signature effects [N12]:** showpiece interactions, mostly from portfolio and
+  creative sites. Each one can be *the* moment of a page.
+
+  | Effect | What it is | Fits | Build with |
+  | --- | --- | --- | --- |
+  | Dot matrix reveal | An image or headline appears as a grid of dots that fills in or resolves | Tech, music, print, event pages | Canvas, PixiJS, CSS mask grid |
+  | Liquid distortion | An image ripples or warps under the cursor or on hover | Photography, fashion, water, drinks | WebGL shader, OGL, Three.js |
+  | Particle morph | Particles flow from one shape into another (logo to product, word to object) | Product launches, brand moments | Three.js / R3F points, PixiJS |
+  | Record wall | A dense, scrollable wall of covers or tiles (albums, books, posters) | Music, publishing, film, collections | CSS grid with GSAP or Motion |
+  | Rift transition | The screen splits or tears open to reveal the next section or page | Portfolios, case-study transitions | Clip-path and GSAP, WebGL |
+  | Floral scramble | Text or shapes scramble and then resolve, often with organic or ornamental forms | Florists, fashion, playful brands | GSAP text effects, SVG |
+  | Grid collage | Work or photos laid out as a shifting, uneven collage grid | Portfolios, studios, galleries | CSS grid with Motion or GSAP Flip |
+  | Book flip | Pages turn like a real book or magazine | Publishing, menus, lookbooks, case studies | CSS 3D transforms, GSAP |
+  | Warped grid | A grid of lines or tiles that bends around the cursor or on scroll | Architecture, engineering, data, tech | Canvas, WebGL shader |
+  | Walkthrough zoom | Scrolling zooms continuously into a scene or the product, layer after layer | Product stories, spaces, real estate | GSAP ScrollTrigger, Three.js camera |
+
+  Rules for using them:
+  - **One per site.** It counts as the page's one showpiece, so nothing else competes.
+  - **It reveals real content:** the work, the product, the menu or the lineup. It is
+    never decoration over nothing.
+  - **Match it to the world** from the direction lines. A book flip for a publisher,
+    not for a fintech app.
+  - **Where they fit:** portfolios, launches, events and creative brands. Not app
+    screens, dashboards or docs.
+  - **Reduced motion and touch** get a calm static version that still shows the
+    content.
+  - **Keep it fast:** the first screen stays usable before the effect loads, and
+    rendering stops when it's off-screen.
 - **Smooth scrolling (Lenis) [N11]:** opt-in only, for long story pages. Keep native
   scrolling for keyboard, find-in-page and anchors. Turn it off under
   `prefers-reduced-motion`. Never combine it with parallax, which stays banned.
@@ -560,6 +588,7 @@ instructions on its official site.
 - [ ] Loading, saving and error states exist; feedback appears where the action happened [N8]
 - [ ] Colors, type, spacing, radii and motion come from tokens [N9]
 - [ ] Any 3D, shader or smooth-scroll moment follows the Section 12 limits [N10, N11]
+- [ ] At most one signature effect, matched to the world and revealing real content, with a static version for reduced motion [N12]
 - [ ] Template test passed: the screen couldn't belong to another product
 
 ---
@@ -578,6 +607,10 @@ instructions on its official site.
 - @charles.unemployed reels: "22 Backgrounds to Make Designs Less Flat"
   (https://www.instagram.com/reels/DffEWqKhKWo/) and "20 Ways to Unslop AI Designs"
   (https://www.instagram.com/reels/DfcnAJFhAa1/).
+- @charles.unemployed reel: "10 portfolio components that hit different"
+  (https://www.instagram.com/reels/Dgdf7OCBXHL/), with examples credited to
+  @viktoroddy, @mr.black.studio, Brice Deguigne, Damir Sokolovsky, aron and The
+  Layout District.
 - @adam_ha_yes (catlabs) reel: "20 tools to make your website s-tier not slop"
   (https://www.instagram.com/reels/DgaprhGxfsr/).
 - Where these sources disagree, this file follows the Typography section. For example,
