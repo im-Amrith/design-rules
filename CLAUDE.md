@@ -582,13 +582,8 @@ instructions on its official site.
 - [ ] Direction, token plan and variety check written out before any code [N2]
 - [ ] Monospace only in code, commands, paths and keyboard input [N1]
 - [ ] Headlines balanced, no one-word last lines [N5]; every text role passes contrast [N6]
-- [ ] No filler badges, redundant labels or embellishments [N3]
-- [ ] Main feature is the biggest thing; the main button is the most emphasized element [N4]
-- [ ] Icons, play buttons and quotes aligned by eye [N7]
 - [ ] Loading, saving and error states exist; feedback appears where the action happened [N8]
 - [ ] Colors, type, spacing, radii and motion come from tokens [N9]
-- [ ] Any 3D, shader or smooth-scroll moment follows the Section 12 limits [N10, N11]
-- [ ] At most one signature effect, matched to the world and revealing real content, with a static version for reduced motion [N12]
 - [ ] Template test passed: the screen couldn't belong to another product
 
 ---
@@ -607,12 +602,6 @@ instructions on its official site.
 - @charles.unemployed reels: "22 Backgrounds to Make Designs Less Flat"
   (https://www.instagram.com/reels/DffEWqKhKWo/) and "20 Ways to Unslop AI Designs"
   (https://www.instagram.com/reels/DfcnAJFhAa1/).
-- @charles.unemployed reel: "10 portfolio components that hit different"
-  (https://www.instagram.com/reels/Dgdf7OCBXHL/), with examples credited to
-  @viktoroddy, @mr.black.studio, Brice Deguigne, Damir Sokolovsky, aron and The
-  Layout District.
-- @adam_ha_yes (catlabs) reel: "20 tools to make your website s-tier not slop"
-  (https://www.instagram.com/reels/DgaprhGxfsr/).
 - Where these sources disagree, this file follows the Typography section. For example,
   unslop suggests mono for figures and fonts like Inter or Instrument Serif; those are
   overridden here.

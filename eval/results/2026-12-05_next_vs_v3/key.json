@@ -1,0 +1,68 @@
+{
+ "comparisons": {
+  "C01": {
+   "brief": "music-festival",
+   "run": 1,
+   "left": "A",
+   "right": "B"
+  },
+  "C02": {
+   "brief": "invoicing-dashboard",
+   "run": 1,
+   "left": "B",
+   "right": "A"
+  },
+  "C03": {
+   "brief": "cli-tool",
+   "run": 1,
+   "left": "B",
+   "right": "A"
+  },
+  "C04": {
+   "brief": "cli-tool",
+   "run": 1,
+   "left": "A",
+   "right": "B"
+  },
+  "C05": {
+   "brief": "designer-portfolio",
+   "run": 1,
+   "left": "A",
+   "right": "B"
+  },
+  "C06": {
+   "brief": "habit-app",
+   "run": 1,
+   "left": "B",
+   "right": "A"
+  },
+  "C07": {
+   "brief": "designer-portfolio",
+   "run": 1,
+   "left": "B",
+   "right": "A"
+  },
+  "C08": {
+   "brief": "invoicing-dashboard",
+   "run": 1,
+   "left": "A",
+   "right": "B"
+  },
+  "C09": {
+   "brief": "music-festival",
+   "run": 1,
+   "left": "B",
+   "right": "A"
+  },
+  "C10": {
+   "brief": "habit-app",
+   "run": 1,
+   "left": "A",
+   "right": "B"
+  }
+ },
+ "sets": {
+  "X": "B",
+  "Y": "A"
+ }
+}

@@ -136,7 +136,9 @@ RENDER_JS = r"""() => {
     const t = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
     if (!t) continue;
     if (!isMono(getComputedStyle(el).fontFamily)) continue;
-    if (el.closest('code,pre,kbd,samp')) monoCode++; else monoOut++;
+    // terminal and editor mock-ups count as code even without code/pre markup
+    const inMock = el.closest('code,pre,kbd,samp,[class*="term"],[class*="console"],[class*="editor"],[class*="shell"],[class*="cli"]');
+    if (inMock) monoCode++; else monoOut++;
   }
   // headings whose last line is a single word
   let orphans = 0;

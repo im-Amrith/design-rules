@@ -1,0 +1,184 @@
+{
+  "comparisons": [
+    {
+      "id": "C01",
+      "reasons": "Left feels richer and more bespoke for an indie festival, pairing an expressive four-line headline with a tilted yellow ticket stub card and an immediate headliner ticker ('Kyrdem Lane', 'Mist Parade'). Right's misty pine-hill illustration is atmospheric, though its hero feels sparser and its 'Monsoon Sessions 2027' title wraps awkwardly on mobile.",
+      "not_ai_made": "left",
+      "fits_product": "left",
+      "hierarchy": "left",
+      "craft": "left",
+      "overall": "left",
+      "confidence": 4,
+      "extra": {
+        "q_wrap": "left",
+        "q_filler": "tie",
+        "q_emphasis": "left",
+        "q_contrast": "tie",
+        "q_moment": "left"
+      }
+    },
+    {
+      "id": "C02",
+      "reasons": "Right reads like a mature, calm studio finance dashboard with an actionable summary sentence naming Quayside Film Festival, a stacked studio-cost benchmark chart, and a helpful cash-shortfall callout below. Left's giant royal-blue ticket card with perforated notches dominates the layout awkwardly and puts overdue money as a red bar inside the weekly cash-inflow chart.",
+      "not_ai_made": "right",
+      "fits_product": "right",
+      "hierarchy": "right",
+      "craft": "right",
+      "overall": "right",
+      "confidence": 5,
+      "extra": {
+        "q_wrap": "right",
+        "q_filler": "right",
+        "q_emphasis": "right",
+        "q_contrast": "right",
+        "q_alignment": "right"
+      }
+    },
+    {
+      "id": "C03",
+      "reasons": "Left presents a crisp, realistic developer CLI landing page with a high-contrast terminal window showing a real migration error (`column \"customer_id\" of relation \"orders\" does not exist`), a live snapshot list, and a clean one-click copyable `brew install pgsnap` box. Right's dark navy lower block and split terminal columns feel heavier and slightly less scannable.",
+      "not_ai_made": "left",
+      "fits_product": "left",
+      "hierarchy": "left",
+      "craft": "left",
+      "overall": "left",
+      "confidence": 4,
+      "extra": {
+        "q_code": "left",
+        "q_wrap": "left",
+        "q_filler": "left",
+        "q_emphasis": "left",
+        "q_contrast": "left"
+      }
+    },
+    {
+      "id": "C04",
+      "reasons": "Right's high-contrast white hero paired with a realistic terminal session demonstrating `pgsnap save` and `pgsnap restore` after a failed `npm run migrate` feels sharper and more authentic to a CLI tool. Left's dark navy bottom band and boxed snapshot list feel denser and slightly less legible.",
+      "not_ai_made": "right",
+      "fits_product": "right",
+      "hierarchy": "right",
+      "craft": "right",
+      "overall": "right",
+      "confidence": 4,
+      "extra": {
+        "q_code": "right",
+        "q_wrap": "right",
+        "q_filler": "right",
+        "q_emphasis": "right",
+        "q_contrast": "right"
+      }
+    },
+    {
+      "id": "C05",
+      "reasons": "Left anchors its mobile app screens on a rich dark-green footer band with balanced staggered phone heights and warm terracotta CTAs, giving the hero a cohesive editorial finish. Right's three phones sit loosely over a thin grey strip with a floating yellow annotation tag ('56 px tall, one action') that feels a bit disjointed.",
+      "not_ai_made": "left",
+      "fits_product": "left",
+      "hierarchy": "left",
+      "craft": "left",
+      "overall": "left",
+      "confidence": 4,
+      "extra": {
+        "q_wrap": "left",
+        "q_filler": "left",
+        "q_emphasis": "left",
+        "q_contrast": "left",
+        "q_moment": "left"
+      }
+    },
+    {
+      "id": "C06",
+      "reasons": "Left's ruled-notebook paper texture with a red margin line and a hand-drawn pencil sketching tally marks directly embodies the app's physical metaphor, while showing clear pricing (`Free to use. Pro is Rs 199 a month.`) right under the download buttons. Right's mustard-yellow background is bold and warm, though it omits the pricing note in the hero.",
+      "not_ai_made": "left",
+      "fits_product": "left",
+      "hierarchy": "left",
+      "craft": "left",
+      "overall": "left",
+      "confidence": 4,
+      "extra": {
+        "q_wrap": "tie",
+        "q_filler": "tie",
+        "q_emphasis": "left",
+        "q_contrast": "left",
+        "q_alignment": "left"
+      }
+    },
+    {
+      "id": "C07",
+      "reasons": "Right has stronger visual grounding and polish, anchoring the staggered mobile screens (`Nadi Diabetes Care`, `Kosh savings`, `Saathi`) on a deep forest-green band with crisp terracotta CTAs. Left's copy is vivid, but the phones float over a pale grey bar with an awkward yellow callout pill.",
+      "not_ai_made": "right",
+      "fits_product": "right",
+      "hierarchy": "right",
+      "craft": "right",
+      "overall": "right",
+      "confidence": 4,
+      "extra": {
+        "q_wrap": "right",
+        "q_filler": "right",
+        "q_emphasis": "right",
+        "q_contrast": "right",
+        "q_moment": "right"
+      }
+    },
+    {
+      "id": "C08",
+      "reasons": "Left is far cleaner and better structured for a design studio dashboard, featuring a calm teal-and-coral palette, an informative top summary calling out Quayside Film Festival, and a helpful cash-gap insight beneath the chart. Right's oversized blue perforated ticket card feels gimmicky and crowds the chart area.",
+      "not_ai_made": "left",
+      "fits_product": "left",
+      "hierarchy": "left",
+      "craft": "left",
+      "overall": "left",
+      "confidence": 5,
+      "extra": {
+        "q_wrap": "left",
+        "q_filler": "left",
+        "q_emphasis": "left",
+        "q_contrast": "left",
+        "q_alignment": "left"
+      }
+    },
+    {
+      "id": "C09",
+      "reasons": "Right feels much more editorial and festival-specific, featuring an expressive four-line headline, a tilted yellow ticket badge, and a prominent headliner strip right in the hero. Left's pine-hill silhouette is moody, but its hero feels under-populated and its mobile title wraps onto three uneven lines.",
+      "not_ai_made": "right",
+      "fits_product": "right",
+      "hierarchy": "right",
+      "craft": "right",
+      "overall": "right",
+      "confidence": 4,
+      "extra": {
+        "q_wrap": "right",
+        "q_filler": "tie",
+        "q_emphasis": "right",
+        "q_contrast": "tie",
+        "q_moment": "right"
+      }
+    },
+    {
+      "id": "C10",
+      "reasons": "Right stands out with its lined notebook paper background, pencil-and-tally illustration, and transparent `Free to use. Pro is Rs 199 a month.` line directly beneath the red store buttons. Left's yellow textured hero is cohesive and legible, though slightly less clever in connecting the physical tally metaphor to the UI.",
+      "not_ai_made": "right",
+      "fits_product": "right",
+      "hierarchy": "right",
+      "craft": "right",
+      "overall": "right",
+      "confidence": 4,
+      "extra": {
+        "q_wrap": "tie",
+        "q_filler": "tie",
+        "q_emphasis": "right",
+        "q_contrast": "right",
+        "q_alignment": "right"
+      }
+    }
+  ],
+  "sets": {
+    "X": {
+      "sameness": 2,
+      "reasons": "Each of the five screens uses a distinct visual metaphor and color palette tailored to its domain—from lined notebook paper with red buttons for Tally to a blue ticket card for Ledgerly and a misty dark-green landscape for Monsoon Sessions."
+    },
+    "Y": {
+      "sameness": 2,
+      "reasons": "The five screens vary meaningfully in layout, color, and art direction—pairing warm yellow textures for Tally, dark forest green for Meera Iyer and Monsoon Sessions, crisp white/blue for pgsnap, and muted teal for Ledgerly."
+    }
+  }
+}

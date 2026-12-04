@@ -4,28 +4,34 @@ Newest first. Each version is a branch, `versions/vN`.
 
 ## Unreleased (on `next`, not tested yet)
 
-Each change has an ID, which also appears next to it in `CLAUDE.md`, plus what it
-should improve and the briefs where it should show.
+| ID | Change | Status | Briefs that show it |
+| --- | --- | --- | --- |
+| N3 | Filler banned: empty badges, redundant labels, embellishments | UNCLEAR on 2026-12-05 (lost 2–4, judge answers echoed the overall pick) | bike-shop, habit-app, restaurant |
+| N4 | Main feature gets the most space; main button is the most emphasized element | UNCLEAR on 2026-12-05 (lost 4–6, same echo) | habit-app, tea-product |
+| N7 | Optical alignment: icons, play buttons, quotes | UNCLEAR on 2026-12-05 (2–2) | habit-app, invoicing-dashboard |
+| N13 | The signature detail stays small, is attached to a real element, and never crowds the main content or floats as a callout | New, from the 2026-12-05 judge's "changes to make" | invoicing-dashboard, designer-portfolio |
 
-| ID | Change | Source | Should improve | Briefs that show it |
-| --- | --- | --- | --- | --- |
-| N1 | Monospace allowed only for code, commands, paths and keyboard input | v3 vs v4 test, unslop reel #4 | Developer pages look real; mono stays out of labels and numbers | cli-tool |
-| N2 | Direction, token plan and variety check written out before any code, even under "just build it" | Outside judge's advice | Consistency and fit; fewer generic looks | all |
-| N3 | Filler banned: empty badges, redundant labels, embellishments | unslop reel #1, #2, #13 | Less template feel | bike-shop, habit-app |
-| N4 | Main feature gets the most space; main button is the most emphasized element | unslop reel #6, #7, #10 | Hierarchy | habit-app, tea-product |
-| N5 | `text-wrap: balance`, no one-word last lines | unslop reel #16 | Craft | all |
-| N6 | Every text role passes contrast, muted included | unslop reel #15 | Readability | invoicing-dashboard |
-| N7 | Optical alignment: icons, play buttons, quotes | unslop reel #17 | Craft | habit-app |
-| N8 | Loading, saving and error states; feedback where the action happened | unslop reel #19, #20 | Apps feel finished | invoicing-dashboard, tea-product |
-| N9 | Design tokens as CSS custom properties, named by role | unslop reel #5 | Consistency | invoicing-dashboard |
-| N10 | 14 more tools by job (GSAP, Motion, Rive, Lottie, Three.js, R3F, Spline, PixiJS, Lenis, shadcn/ui and others) | tools reel | Richer hero moments | music-festival, bike-shop |
-| N12 | 10 signature effects (dot matrix reveal, liquid distortion, particle morph, record wall, rift transition, floral scramble, grid collage, book flip, warped grid, walkthrough zoom) with rules: one per site, real content, matched to the world | effects reel | Richer moments on creative pages | designer-portfolio, music-festival |
-| N11 | Limits for Aceternity/Magic UI, 3D/WebGL/shaders and Lenis smooth scroll | tools reel (conflicts with the bans in Section 3) | Keeps new tools from bringing slop back | music-festival, bike-shop |
+Parked on branch `parked/n10-n12`, not on `next`: N10 (more tools), N11 (limits for
+Aceternity/Magic UI, 3D and Lenis) and N12 (signature effects). The 2026-12-05 verdict
+was DROP / UNCLEAR: they lost the showpiece question 0–4 and encouraged distracting
+props. Test them on their own before bringing any back.
 
-**Conflicts resolved:**
-- Lenis smooth scroll is allowed only on long story pages; parallax stays banned.
-- Aceternity and Magic UI are allowed for structural pieces only, because their
-  showcase effects (beams, sparkles, glows, gradient text) are banned tells.
+## v5: v3 plus six tested changes (2026-12-05)
+- **Outside judge's verdict:** KEEP B WITH CHANGES, medium confidence. Six changes kept:
+  - **N1:** monospace only for code, commands, paths and keyboard input. Won the code
+    question 2–0; 0 → 65 code elements set in mono.
+  - **N2:** write the direction, token plan and variety check before any code.
+  - **N5:** `text-wrap: balance`, no one-word last lines. 7 → 0 stranded headline
+    words.
+  - **N6:** every text role passes contrast. 36 → 0 text elements below the minimum.
+  - **N8:** loading, saving and error states, with feedback where the action
+    happened. 3 → 17 signals in the code.
+  - **N9:** design tokens as CSS custom properties, named by role. 94 → 304 tokens;
+    68 → 7 raw hex values.
+- **Overall result:** B lost 4–6 overall, with 100% swap consistency, and rule
+  failures fell from 10 to 4. The losses came from heavy-handed signature details,
+  which N13 on `next` addresses.
+- **Details:** `eval/results/2026-12-05_next_vs_v3/`.
 
 ## Rollback: main is v3 again (2026-12-04)
 - **Why:** the outside AI judged v4 a large regression. v3 won 14 of 16 comparisons
