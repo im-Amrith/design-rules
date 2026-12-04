@@ -49,7 +49,11 @@ and confirm it with me before designing.
    - a pale grey-green or grey-blue background;
    - text on the left with a picture on the right;
    - one filled button next to one outlined button.
-4. Show me the direction and plan, and wait for my answer before building, unless
+4. **Write it out first [N2].** Put the five direction lines, the token plan and the
+   variety check in your reply, or in a comment at the top of the main file, before
+   writing any HTML, CSS or components. Never skip this, even when told to just build
+   it; "just build it" only skips waiting for my answer.
+5. Show me the direction and plan, and wait for my answer before building, unless
    I've said to just build it.
 
 ### Redesigning an existing screen
@@ -86,6 +90,9 @@ Bricolage Grotesque, Newsreader or `system-ui`.
 - Never put a single word or phrase of a heading in a serif italic, or in a different
   color or weight. No italic for emphasis anywhere.
 - No monospace for numbers, dates or labels. Use `font-variant-numeric: tabular-nums`.
+- **Monospace only for code [N1]:** code blocks, terminal commands, file paths and
+  keyboard input. Use one self-hosted mono family (for example JetBrains Mono or
+  IBM Plex Mono), and never use it anywhere else.
 - One number format across the screen. If one figure is `$48,210`, the next isn't
   `$124,860.40`.
 - No uppercase label (eyebrow) above headings. No tiny tracked ALL CAPS labels
@@ -97,6 +104,10 @@ Bricolage Grotesque, Newsreader or `system-ui`.
   No 700 to 900 headings.
 - Only large display text gets negative letter-spacing. Small text never does.
 - Treat the headline type as part of the design, not just a way to deliver words.
+- **Headlines wrap properly [N5]:** `text-wrap: balance` on headings and
+  `text-wrap: pretty` on paragraphs. Never leave one word alone on the last line. Break
+  at phrase boundaries, using `<br>` or `&nbsp;` where needed. Check this at desktop
+  and mobile widths.
 
 ### Loading fonts
 Self-host the font files with `@font-face` or the framework's font loader (for
@@ -160,6 +171,13 @@ decided. Use one only if the brief asks for it.
   avatar dots or five stars without a source.
 - Feature cards with an emoji, a bold title and a vague line each.
 - Three or more buttons in the hero.
+- **Filler [N3]:**
+  - Badges that say nothing ("New", "Popular", "✓ Verified" with no meaning).
+  - Labels that repeat what's already obvious (a "Features" eyebrow over the features,
+    an "Email" label plus an "Email" placeholder).
+  - Decorative embellishments: divider flourishes, corner ornaments, stray sparkles,
+    underline squiggles.
+  - The test: if removing it loses no information, remove it.
 - Charts with rainbow bars, glowing bars or uppercase day labels.
 
 ### Layout tells
@@ -173,7 +191,23 @@ If yes, push the direction harder in the copy, the visual and the signature deta
 
 ---
 
-## 4. Spacing
+## 4. Design tokens and spacing
+
+### Tokens [N9]
+
+- Define the system once, as CSS custom properties (or the framework's theme):
+  - colors, by role;
+  - the type scale;
+  - the spacing scale;
+  - radii;
+  - shadows;
+  - the easing curve and durations.
+- Components use only tokens. No raw hex values, pixel sizes or durations scattered
+  through components.
+- Name tokens by role (`--text-muted`, `--surface-raised`, `--space-4`), not by look
+  (`--grey-light`).
+
+### Spacing
 
 - **4-point grid.** Every margin, padding, gap and fixed height is a multiple of 4.
   Scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128.
@@ -199,7 +233,10 @@ If yes, push the direction harder in the copy, the visual and the signature deta
   Keep saturation very low so no surface reads as a color on its own.
 - In apps and dashboards, keep backgrounds, surfaces, borders and text close to grey.
   The content carries the color. Landing pages can tint surfaces a bit more.
-- Three text roles: primary, secondary, muted.
+- Three text roles: primary, secondary, muted. **Every text role passes contrast [N6]:**
+  4.5:1 for normal text, including muted text, placeholders and disabled-looking
+  labels that still carry information, and 3:1 for text 24px and larger. Pale grey
+  on white is the most common failure.
 - **One accent** in the chrome, used rarely: the primary action, the selection, or the
   one number that matters. Take it from the real brand color, or from the world.
 - Text on the accent, and the accent used as text, must reach 4.5:1 contrast.
@@ -282,6 +319,17 @@ Words are there to make things easier to understand and use, not to decorate.
   capped around 1440 to 1600px, header 56 to 64px. Never squeeze an app into a narrow
   centered column.
 - Vary card sizes. Equal cards side by side with the same content read as a template.
+- **Show the actual product, and make the main feature the biggest thing [N4].** The
+  one feature the product is about gets the most space on the page. Supporting
+  features are smaller.
+- **The main button is the most emphasized element in its view [N4]:** the accent
+  fill, the highest contrast, and enough space around it. Nothing nearby competes in
+  color or size.
+- **Align by eye, not by pixels [N7]:** optical alignment over mathematical alignment.
+  - Center icons on the text's cap height, not its line box.
+  - Nudge a play triangle right of center.
+  - Hang opening quotes and bullets into the margin.
+  - Round or pointed shapes overshoot a little to look the same size as square ones.
 - On mobile, stack in reading order with the visual after the actions, and simplify
   dense previews instead of shrinking them. No text below 13px.
 - **Keep it alive below the fold.** On long pages, put one more rich moment further
@@ -388,6 +436,18 @@ They are not the design. Everything you take must be restyled to this file.
 | **Apache ECharts**, echarts.apache.org | Almost any chart, including 3D globes and large datasets | Framework-free. Apache 2.0. |
 | **Anime.js**, animejs.com | Animating anything: SVG, DOM, timelines, staggers | Framework-free. MIT. |
 
+**More tools [N10]**, by job. Check each one's licence and current install
+instructions on its official site.
+
+| Job | Tools | Use when |
+| --- | --- | --- |
+| Timeline and scroll animation | **GSAP**, **Motion** (formerly Framer Motion), Anime.js, **Theatre.js** (visual sequencing for 3D scenes) | One orchestrated sequence, a scroll-linked reveal, or animating a 3D scene |
+| Vector animation files | **Rive** (interactive, state-machine driven), **Lottie** (After Effects exports) | An illustrated moment, an animated product demo or an expressive icon state. Use Rive when it needs to react to input |
+| 3D and WebGL | **Three.js**, **React Three Fiber** (Three.js for React), **Babylon.js**, **OGL** (tiny WebGL), **Spline** (design 3D in the browser and embed it), custom **shaders** | A real 3D object from the product's world is the hero moment: the product itself, a material, a place |
+| 2D canvas and creative coding | **PixiJS** (fast 2D WebGL), **p5.js** (generative sketches) | Generative backgrounds from Section 11, particle or pixel effects, playful interactive moments |
+| Smooth scrolling | **Lenis** | Long storytelling pages with pinned or scroll-linked sections. Not on apps, dashboards or docs |
+| Component kits | **shadcn/ui** (accessible base components you own), **Aceternity UI**, **Magic UI**, React Bits | shadcn/ui is the default base for React apps. For Aceternity and Magic UI, see the warning below |
+
 ### Rules for library code
 - **Restyle everything to the project:** swap in the two project fonts, the palette,
   the radius scale, the 4px spacing and the one easing curve. Library demos ship with
@@ -412,6 +472,21 @@ They are not the design. Everything you take must be restyled to this file.
   reduced motion.
 - **Bundle cost:** don't pull in three.js or a 3D library for a small effect. If an
   effect adds more than about 100 KB, it has to be the page's main moment.
+- **Aceternity UI and Magic UI [N11]:** many of their showcase components are the
+  exact tells in Section 3: beams, meteors, sparkles, glowing borders, gradient text,
+  spotlights, marquee logo walls, number tickers for made-up stats. Never take those.
+  Take only structural pieces (layouts, accordions, tabs, a single tasteful reveal),
+  and restyle them fully.
+- **3D, WebGL and shaders [N11]:**
+  - One 3D or shader moment per site, and it must show something from the product's
+    world. Never an abstract blob, orb or floating shape.
+  - Give a static fallback image for low-power devices and reduced motion.
+  - Lazy-load the 3D library and pause rendering when it's off-screen.
+  - Keep the first screen usable before it loads.
+  - Spline embeds are heavy: export only the scene you need, and test the page weight.
+- **Smooth scrolling (Lenis) [N11]:** opt-in only, for long story pages. Keep native
+  scrolling for keyboard, find-in-page and anchors. Turn it off under
+  `prefers-reduced-motion`. Never combine it with parallax, which stays banned.
 
 ---
 
@@ -431,6 +506,14 @@ They are not the design. Everything you take must be restyled to this file.
 - Animate only `transform`, `opacity`, `color`, `background-color` and `border-color`.
   Never width, height, top, left, margins or large blurs.
 - Respect `prefers-reduced-motion`.
+- **Loading states and feedback [N8]:**
+  - Anything that loads or saves has a visible state.
+  - Skeletons match the shape of the real content and stay static (no shimmer).
+  - Buttons show progress in place and keep their width.
+  - After an action, give short feedback where it happened: the value updates, a
+    check appears, a row moves. Use a toast only when the change happened somewhere
+    out of view.
+  - Errors appear next to what failed.
 
 ---
 
@@ -468,6 +551,15 @@ They are not the design. Everything you take must be restyled to this file.
 - [ ] No bouncing or looping motion; one easing curve; reduced motion respected
 - [ ] At most one background texture family, taken from the product's world, used where the moment is, with text kept readable
 - [ ] Library components restyled to the project (fonts, colors, radius, spacing, easing); one showpiece per page; installed from official sources
+- [ ] Direction, token plan and variety check written out before any code [N2]
+- [ ] Monospace only in code, commands, paths and keyboard input [N1]
+- [ ] Headlines balanced, no one-word last lines [N5]; every text role passes contrast [N6]
+- [ ] No filler badges, redundant labels or embellishments [N3]
+- [ ] Main feature is the biggest thing; the main button is the most emphasized element [N4]
+- [ ] Icons, play buttons and quotes aligned by eye [N7]
+- [ ] Loading, saving and error states exist; feedback appears where the action happened [N8]
+- [ ] Colors, type, spacing, radii and motion come from tokens [N9]
+- [ ] Any 3D, shader or smooth-scroll moment follows the Section 12 limits [N10, N11]
 - [ ] Template test passed: the screen couldn't belong to another product
 
 ---
@@ -483,8 +575,11 @@ They are not the design. Everything you take must be restyled to this file.
   AI slop website" (https://www.instagram.com/reel/Df-a8cRBQ_x/).
 - @bendoescareer reel: "5 Websites Every Vibe Coder Should Know"
   (https://www.instagram.com/reels/DgKmsp3xCkv/).
-- @charles.unemployed reel: "22 Backgrounds to Make Designs Less Flat"
-  (https://www.instagram.com/reels/DffEWqKhKWo/).
+- @charles.unemployed reels: "22 Backgrounds to Make Designs Less Flat"
+  (https://www.instagram.com/reels/DffEWqKhKWo/) and "20 Ways to Unslop AI Designs"
+  (https://www.instagram.com/reels/DfcnAJFhAa1/).
+- @adam_ha_yes (catlabs) reel: "20 tools to make your website s-tier not slop"
+  (https://www.instagram.com/reels/DgaprhGxfsr/).
 - Where these sources disagree, this file follows the Typography section. For example,
   unslop suggests mono for figures and fonts like Inter or Instrument Serif; those are
   overridden here.

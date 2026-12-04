@@ -3,7 +3,28 @@
 Newest first. Each version is a branch, `versions/vN`.
 
 ## Unreleased (on `next`, not tested yet)
-- (nothing yet)
+
+Each change has an ID, which also appears next to it in `CLAUDE.md`, plus what it
+should improve and the briefs where it should show.
+
+| ID | Change | Source | Should improve | Briefs that show it |
+| --- | --- | --- | --- | --- |
+| N1 | Monospace allowed only for code, commands, paths and keyboard input | v3 vs v4 test, unslop reel #4 | Developer pages look real; mono stays out of labels and numbers | cli-tool |
+| N2 | Direction, token plan and variety check written out before any code, even under "just build it" | Outside judge's advice | Consistency and fit; fewer generic looks | all |
+| N3 | Filler banned: empty badges, redundant labels, embellishments | unslop reel #1, #2, #13 | Less template feel | bike-shop, habit-app |
+| N4 | Main feature gets the most space; main button is the most emphasized element | unslop reel #6, #7, #10 | Hierarchy | habit-app, tea-product |
+| N5 | `text-wrap: balance`, no one-word last lines | unslop reel #16 | Craft | all |
+| N6 | Every text role passes contrast, muted included | unslop reel #15 | Readability | invoicing-dashboard |
+| N7 | Optical alignment: icons, play buttons, quotes | unslop reel #17 | Craft | habit-app |
+| N8 | Loading, saving and error states; feedback where the action happened | unslop reel #19, #20 | Apps feel finished | invoicing-dashboard, tea-product |
+| N9 | Design tokens as CSS custom properties, named by role | unslop reel #5 | Consistency | invoicing-dashboard |
+| N10 | 14 more tools by job (GSAP, Motion, Rive, Lottie, Three.js, R3F, Spline, PixiJS, Lenis, shadcn/ui and others) | tools reel | Richer hero moments | music-festival, bike-shop |
+| N11 | Limits for Aceternity/Magic UI, 3D/WebGL/shaders and Lenis smooth scroll | tools reel (conflicts with the bans in Section 3) | Keeps new tools from bringing slop back | music-festival, bike-shop |
+
+**Conflicts resolved:**
+- Lenis smooth scroll is allowed only on long story pages; parallax stays banned.
+- Aceternity and Magic UI are allowed for structural pieces only, because their
+  showcase effects (beams, sparkles, glows, gradient text) are banned tells.
 
 ## Rollback: main is v3 again (2026-12-04)
 - **Why:** the outside AI judged v4 a large regression. v3 won 14 of 16 comparisons
