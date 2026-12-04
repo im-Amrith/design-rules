@@ -118,6 +118,40 @@ def main():
         txt = c.get("reasons", "").replace("Left", f"Left[{k['left']}]").replace("Right", f"Right[{k['right']}]")
         L.append(f"- **{c['id']}** {k['brief']} run {k['run']} (left = {k['left']}): {txt}")
 
+    # per change: the judge's extra questions and the measured signals
+    chg_path = run / "changes.json"
+    if chg_path.exists():
+        chg = json.loads(chg_path.read_text())
+        ex = defaultdict(lambda: {"A": 0, "B": 0, "tie": 0})
+        for c in ans.get("comparisons", []):
+            k = key["comparisons"].get(c.get("id"))
+            if not k:
+                continue
+            for q, v in (c.get("extra") or {}).items():
+                v = str(v).lower()
+                ex[q][k[v] if v in ("left", "right") else "tie"] += 1
+        L += ["", "## Per change: judge's extra questions (blind)", "",
+              "| Change | Question | B (after) wins | A (before) wins | Tie |",
+              "| --- | --- | --- | --- | --- |"]
+        for q in chg.get("questions", []):
+            v = ex[q["key"]]
+            L.append(f"| {', '.join(q['changes'])} | {q['text'].split(':')[0]} | {v['B']} | {v['A']} | {v['tie']} |")
+        if checks and chg.get("metrics"):
+            tot = {"A": defaultdict(float), "B": defaultdict(float)}
+            for path, res in checks.items():
+                v = path.split("/")[1]
+                for m in chg["metrics"]:
+                    tot[v][m["metric"]] += float(res.get(m["metric"]) or 0)
+            L += ["", "## Per change: measured in the code (totals across pages)", "",
+                  "| Change | Measure | Better if | A (before) | B (after) |",
+                  "| --- | --- | --- | --- | --- |"]
+            for m in chg["metrics"]:
+                L.append(f"| {', '.join(m['changes'])} | {m['label']} | {m['better']} | "
+                         f"{tot['A'][m['metric']]:g} | {tot['B'][m['metric']]:g} |")
+        if chg.get("not_judged"):
+            L += ["", "Not visible in screenshots:"]
+            L += [f"- {k}: {v}" for k, v in chg["not_judged"].items()]
+
     summary = "\n".join(L) + "\n"
     (run / "summary.md").write_text(summary)
 

@@ -20,6 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 EVAL = Path(__file__).resolve().parent
 W, H = 2400, 1500
+EXTRA_H = 230  # room for per-change questions under each comparison
 BG, INK, MUTED, LINE = (250, 250, 248), (22, 23, 21), (95, 98, 92), (220, 220, 215)
 
 
@@ -84,8 +85,8 @@ def column(canvas, draw, x, label, folder):
         draw.rectangle([sx, y0, sx + seg.width, y0 + seg.height], outline=LINE, width=2)
 
 
-def comparison_page(cid, brief, left, right):
-    c = Image.new("RGB", (W, H), BG)
+def comparison_page(cid, brief, left, right, extra=()):
+    c = Image.new("RGB", (W, H + (EXTRA_H if extra else 0)), BG)
     dr = ImageDraw.Draw(c)
     dr.text((60, 40), f"{cid}  —  {brief['kind']}", font=font(52, True), fill=INK)
     y = 112
@@ -95,6 +96,16 @@ def comparison_page(cid, brief, left, right):
     column(c, dr, 60, "Left", left)
     column(c, dr, 1220, "Right", right)
     dr.line([(1190, 230), (1190, H - 60)], fill=LINE, width=3)
+    if extra:
+        y = H - 20
+        dr.line([(60, y), (W - 60, y)], fill=LINE, width=2)
+        dr.text((60, y + 16), "Extra questions for this page (answer in \"extra\")",
+                font=font(30, True), fill=INK)
+        y += 60
+        for q in extra:
+            for line in wrap(dr, f"{q['key']}: {q['text']}", font(26), W - 120)[:2]:
+                dr.text((60, y), line, font=font(26), fill=MUTED)
+                y += 32
     return c
 
 
@@ -119,6 +130,22 @@ def set_page(name, folders):
     return c
 
 
+EXTRA_PROMPT = """
+## Extra questions
+
+Some comparison pages list **extra questions** at the bottom, each with a key such as
+`q_wrap`. Answer each one listed on that page with `left`, `right` or `tie`, in an
+`"extra"` object inside that comparison. Use `tie` when the page doesn't show enough to
+tell, or both are equally good. For example:
+
+```json
+"extra": {"q_wrap": "left", "q_filler": "tie"}
+```
+
+Answer only the questions listed on that page.
+"""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("run")
@@ -127,6 +154,10 @@ def main():
     run = Path(args.run).resolve()
     meta = json.loads((run / "meta.json").read_text())
     rng = random.Random(args.seed)
+    changes = json.loads((run / "changes.json").read_text()) if (run / "changes.json").exists() else {}
+    def extra_for(bid):
+        return [q for q in changes.get("questions", [])
+                if q["briefs"] == "all" or bid in q["briefs"]]
     briefs = {b["id"]: b for b in meta["briefs"]}
 
     pairs = []
@@ -158,7 +189,7 @@ def main():
         cid = f"C{i:02d}"
         key["comparisons"][cid] = {"brief": s["brief"], "run": s["run"],
                                    "left": s["left"], "right": s["right"]}
-        pages.append(comparison_page(cid, briefs[s["brief"]], s["L"], s["R"]))
+        pages.append(comparison_page(cid, briefs[s["brief"]], s["L"], s["R"], extra_for(s["brief"])))
     for name in ("X", "Y"):
         v = set_names[name]
         folders = [run / "pages" / v / b["id"] / "run1" for b in meta["briefs"]
@@ -168,6 +199,8 @@ def main():
     pages[0].save(out / "judge_packet.pdf", save_all=True, append_images=pages[1:],
                   resolution=150, quality=80)
     prompt = (EVAL / "prompts" / "JUDGE_PROMPT.md").read_text()
+    if changes.get("questions"):
+        prompt += EXTRA_PROMPT
     prompt += f"\n\nThe PDF has {len(shows)} comparison pages (C01 to C{len(shows):02d}) and two set pages (X and Y).\n"
     (out / "JUDGE_PROMPT.md").write_text(prompt)
     (run / "key.json").write_text(json.dumps(key, indent=1))
