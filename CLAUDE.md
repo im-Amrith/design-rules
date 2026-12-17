@@ -98,7 +98,7 @@ Bricolage Grotesque, Newsreader or `system-ui`.
 - No uppercase label (eyebrow) above headings. No tiny tracked ALL CAPS labels
   anywhere. Use sentence case.
 - No 01 / 02 / 03 numbering, unless the content really is a sequence of steps.
-- No middle dots between metadata (`A, B, C`), no `WORD — fragment` labels, no arrow
+- No middle dots between metadata (`A · B · C`), no `WORD — fragment` labels, no arrow
   (→) after links or buttons.
 - A few sizes from one scale. Hierarchy comes from size and color, not heavy weights.
   No 700 to 900 headings.
